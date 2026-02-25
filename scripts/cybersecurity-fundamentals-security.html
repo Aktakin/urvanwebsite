@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fundamentals of Security — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 900px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Fundamentals of Security — Akinro Tunde</h1>
+  <p>Course focus: Core security principles across networking, firewalls, and foundational defensive practices.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Security Principles</h2>
+    <p><span class="label">Hook:</span> Think of every breach headline you’ve seen—almost all trace back to broken fundamentals like weak access, unpatched systems, or missing monitoring.</p>
+    <p><span class="label">Script:</span> In this lesson we ground ourselves in the CIA triad: confidentiality, integrity, and availability. Confidentiality keeps data from prying eyes, integrity keeps data from being altered, and availability keeps systems up when you need them. We’ll connect risk, threats, and vulnerabilities: risk is the potential loss, a threat is anything that can cause that loss, and a vulnerability is the weakness that makes it possible. We’ll discuss likelihood and impact to prioritize controls. Common attack vectors include phishing, credential stuffing, supply chain compromises, and insider threats. Remember that people, process, and technology must all align. Security is about intentional control selection, not bolt-on tools.</p>
+    <p><span class="label">Demo Notes:</span> Show a simple risk matrix (likelihood vs impact). Walk through a quick example: unpatched VPN = vulnerability, external attacker = threat, risk = remote code execution leading to data loss.</p>
+    <p><span class="label">Recap:</span> CIA is the lens; risk is likelihood plus impact; threats exploit vulnerabilities—so fix the weaknesses that matter most.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Threats and Attack Vectors</h2>
+    <p><span class="label">Hook:</span> Attackers don’t need to be clever if you leave the door unlocked—they just need to notice.</p>
+    <p><span class="label">Script:</span> We’ll catalog common attacks: phishing and spear-phishing, ransomware, web app exploits (SQLi, XSS), password spraying and credential stuffing, and supply chain compromises. Social engineering remains the easiest path in; humans are often the weakest link. Malware taxonomy: droppers, ransomware, remote access trojans, and info-stealers. We’ll tie this to the kill chain: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives. Understanding the chain lets you place controls: user training and email filtering at delivery, patching at exploitation, EDR at installation, and network monitoring at C2.</p>
+    <p><span class="label">Demo Notes:</span> Show a simple kill chain graphic and map controls to each phase. Walk through a recent phishing-to-ransomware example, labeling the steps.</p>
+    <p><span class="label">Recap:</span> Know the adversary workflow and break it early—train users, patch systems, and monitor for C2 traffic.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Networking for Security</h2>
+    <p><span class="label">Hook:</span> If you can’t describe your network flows, you can’t secure them.</p>
+    <p><span class="label">Script:</span> We’ll review ports, protocols, and why segmentation is your friend. TCP vs UDP, common service ports (80/443/22/3389/53), and why default-open is dangerous. Segmentation and zoning: user LAN, server LAN, management network, and DMZ for internet-facing services. East-west vs north-south traffic and why lateral movement matters. Principle of least privilege applied to networks means only the necessary flows are allowed. We’ll also touch on basic DNS and DHCP security considerations because identity of hosts and name resolution directly affect trust.</p>
+    <p><span class="label">Demo Notes:</span> Show a simple network diagram with VLANs and subnets. Highlight allowed flows with arrows and “deny by default” everywhere else.</p>
+    <p><span class="label">Recap:</span> Know your assets, know your flows, and segment to contain blast radius.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Firewalls and Access Control</h2>
+    <p><span class="label">Hook:</span> A firewall is only as good as its rules—and its rules are only as good as their clarity.</p>
+    <p><span class="label">Script:</span> We’ll compare packet filters, stateful firewalls, and next-gen firewalls. Access Control Lists (ACLs) should be explicit, minimal, and documented. Rule writing best practices: least privilege, specific sources/destinations/ports, log the right events, and avoid broad “any-any” permits. Understand placement: edge, internal segmentation, and workload firewalls. Change control is critical—untested rules cause outages and gaps. We’ll also note the role of IDS/IPS alongside firewalls.</p>
+    <p><span class="label">Demo Notes:</span> Draft a simple ACL for a three-tier app: internet → web (443 only), web → app (443/8443), app → DB (5432), management via bastion only. Show deny/log at the end.</p>
+    <p><span class="label">Recap:</span> Default deny, allow only what’s needed, log meaningfully, and manage changes carefully.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: Lab Context — Build Firewall Rules</h2>
+    <p><span class="label">Hook:</span> This lab turns theory into practice—misplaced rules will break traffic, and that’s how you learn.</p>
+    <p><span class="label">Script:</span> Brief learners on objectives: implement least-privilege rules for a sample three-tier stack, enable logging, and verify flows. Emphasize backing up configs and testing incrementally. Suggest checking counters/logs to validate hits. Encourage documenting each rule with rationale.</p>
+    <p><span class="label">Demo Notes:</span> Show rule creation order, enable logging on denies, test with curl/psql/icmp to confirm allowed/blocked traffic.</p>
+    <p><span class="label">Recap:</span> Small, deliberate changes plus validation beat bulk risky edits.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Security Architecture Basics</h2>
+    <p><span class="label">Hook:</span> Good architecture shrinks the attack surface before tools even arrive.</p>
+    <p><span class="label">Script:</span> We’ll cover defense in depth applied to people, process, and technology. Zones and trust boundaries: DMZ for internet-facing services, internal services segmented by sensitivity, and dedicated management networks. Secure baselines: hardened OS images, minimal services, standard logging/monitoring, and configuration management. Zero trust fundamentals: verify explicitly, use least privilege, and assume breach. Documentation is a control—if it isn’t written down, it won’t stay consistent.</p>
+    <p><span class="label">Demo Notes:</span> Show a reference architecture diagram with zones, firewalls, IAM, logging, and monitoring points. Highlight where controls layer.</p>
+    <p><span class="label">Recap:</span> Architecture is about intentional boundaries and consistent baselines; tools come after design.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Monitoring and Logging Fundamentals</h2>
+    <p><span class="label">Hook:</span> If you’re not looking, attackers already won.</p>
+    <p><span class="label">Script:</span> We’ll define what to log (auth events, admin actions, network denies, endpoint alerts, critical app events), where to send logs (centralized collectors/SIEM), and how long to keep them (balance retention with privacy/regulation). Alerting: prioritize high-signal events (new admin accounts, MFA disablement, unusual geolocation, repeated denies). Baselines help distinguish normal from suspicious. Stress time sync (NTP) so investigations line up. Monitoring without response is noise—tie alerts to playbooks.</p>
+    <p><span class="label">Demo Notes:</span> Show a sample log pipeline diagram and an example high-value alert (e.g., admin login from new country) with a simple playbook step.</p>
+    <p><span class="label">Recap:</span> Log the right things, centralize them, tune alerts to signal, and connect alerts to action.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Assignment Context — Secure Network Design</h2>
+    <p><span class="label">Hook:</span> This is your chance to tie everything together in a realistic design.</p>
+    <p><span class="label">Script:</span> Outline the deliverable: a segmented network for a small organization with firewall rules, logging points, and a brief threat model. Require least-privilege flows, VPN for admins, and documented assumptions. Encourage diagrams plus a short narrative of controls and their rationale.</p>
+    <p><span class="label">Demo Notes:</span> Show an example diagram and a short written rationale for a single critical rule.</p>
+    <p><span class="label">Recap:</span> Clear diagrams and concise justification make designs understandable and auditable.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Quiz Prep — Security Foundations</h2>
+    <p><span class="label">Hook:</span> Quick review so the quiz is validation, not a surprise.</p>
+    <p><span class="label">Script:</span> Revisit CIA, risk/threat/vulnerability, kill chain, segmentation, firewall basics, and logging priorities. Remind learners to think in terms of control placement and least privilege.</p>
+    <p><span class="label">Demo Notes:</span> Show a one-slide summary of “If you only remember five things…”</p>
+    <p><span class="label">Recap:</span> Fundamentals first: least privilege, assume breach, observe everything important.</p>
+  </div>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,295 @@
+/* Optimized font loading with display=swap for better performance */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Optimize rendering */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU acceleration for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --urvan-50: #e6f7ff;
+  --urvan-100: #b3e6ff;
+  --urvan-200: #33CCFF;
+  --urvan-300: #2699E6;
+  --urvan-400: #1A66CC;
+  --urvan-500: #0D33B3;
+  --urvan-600: #000099;
+  --urvan-700: #000080;
+  --urvan-800: #000066;
+  --urvan-900: #00004d;
+  --cyber-green: #00ff41;
+  --cyber-dark: #0a0f0d;
+}
+
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, #020817 0%, #0a1628 50%, #0f172a 100%);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 153, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #33CCFF, #0D33B3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2699E6, #000099);
+}
+
+/* Fonts */
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-urvan-200 via-urvan-300 to-urvan-400;
+  }
+  
+  .text-gradient-cyber {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500;
+  }
+  
+  .bg-glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .bg-glass-dark {
+    @apply bg-black/30 backdrop-blur-xl border border-white/5;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px rgba(51, 204, 255, 0.5), 0 0 20px rgba(51, 204, 255, 0.3), 0 0 30px rgba(51, 204, 255, 0.2);
+  }
+  
+  .glow-box {
+    box-shadow: 0 0 20px rgba(51, 204, 255, 0.15), 0 0 40px rgba(51, 204, 255, 0.1), inset 0 0 60px rgba(51, 204, 255, 0.05);
+  }
+  
+  .glow-box-hover {
+    @apply transition-shadow duration-300;
+  }
+  
+  .glow-box-hover:hover {
+    box-shadow: 0 0 30px rgba(51, 204, 255, 0.25), 0 0 60px rgba(51, 204, 255, 0.15), inset 0 0 80px rgba(51, 204, 255, 0.08);
+  }
+}
+
+/* Background Grid Pattern */
+.bg-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(51, 204, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 204, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Animated Background Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #33CCFF 0%, transparent 70%);
+  top: 10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #0D33B3 0%, transparent 70%);
+  top: 50%;
+  right: -5%;
+  animation-delay: -2s;
+}
+
+.orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #1A66CC 0%, transparent 70%);
+  bottom: 10%;
+  left: 30%;
+  animation-delay: -4s;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+}
+
+/* Terminal Animation */
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scan Line Effect */
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(51, 204, 255, 0.5), transparent);
+  animation: scan 3s linear infinite;
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply relative overflow-hidden px-8 py-4 bg-gradient-to-r from-urvan-400 to-urvan-500 rounded-xl font-semibold text-white transition-all duration-300;
+}
+
+.btn-primary::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-urvan-200 to-urvan-300 opacity-0 transition-opacity duration-300;
+}
+
+.btn-primary:hover::before {
+  @apply opacity-100;
+}
+
+.btn-primary:hover {
+  @apply shadow-lg;
+  box-shadow: 0 10px 40px rgba(51, 204, 255, 0.3);
+}
+
+.btn-secondary {
+  @apply px-8 py-4 bg-transparent border-2 border-urvan-300 rounded-xl font-semibold text-urvan-200 hover:bg-urvan-300/10 transition-all duration-300;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-urvan-300 focus:ring-2 focus:ring-urvan-300/20 transition-all duration-300;
+}
+
+/* Animated Border */
+.animated-border {
+  position: relative;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #33CCFF, #2699E6, #1A66CC, #0D33B3, #000099, #0D33B3, #1A66CC, #2699E6, #33CCFF);
+  background-size: 400%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: gradient 8s ease infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.animated-border:hover::before {
+  opacity: 1;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply h-2 bg-white/10 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-gradient-to-r from-urvan-300 to-urvan-200 rounded-full transition-all duration-500;
+}
+
+/* Video Placeholder */
+.video-placeholder {
+  @apply relative aspect-video bg-gradient-to-br from-urvan-600/30 to-urvan-800/30 rounded-2xl overflow-hidden flex items-center justify-center border border-white/10;
+}
+
+.video-placeholder::before {
+  content: '';
+  @apply absolute inset-0 bg-grid opacity-50;
+}
+
+/* Module Card Colors */
+.module-cybersecurity {
+  --module-color: #00ff41;
+  --module-bg: rgba(0, 255, 65, 0.1);
+}
+
+.module-networking {
+  --module-color: #33CCFF;
+  --module-bg: rgba(51, 204, 255, 0.1);
+}
+
+.module-cloud {
+  --module-color: #ff6b35;
+  --module-bg: rgba(255, 107, 53, 0.1);
+}
+
+.module-ai {
+  --module-color: #a855f7;
+  --module-bg: rgba(168, 85, 247, 0.1);
+}
+
+.module-devops {
+  --module-color: #eab308;
+  --module-bg: rgba(234, 179, 8, 0.1);
+}
+
+.module-programming {
+  --module-color: #ec4899;
+  --module-bg: rgba(236, 72, 153, 0.1);
+}
+
+

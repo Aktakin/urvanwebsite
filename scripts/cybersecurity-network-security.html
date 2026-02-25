@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Network Security — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 950px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Network Security — Akinro Tunde</h1>
+  <p>Course focus: Design, harden, and monitor secure networks with firewalls, segmentation, VPNs, and IDS/IPS.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Network Security Principles</h2>
+    <p><span class="label">Hook:</span> If you can map your trust boundaries, you can predict—and stop—most attacks.</p>
+    <p><span class="label">Script:</span> Define defense-in-depth for networks: multiple layers that fail safely. Explain zoning: external/untrusted, DMZ, internal, sensitive, and management. Trust boundaries: every crossing needs a control (firewall/ACL/inspection/auth). Traffic flows: north-south vs east-west; lateral movement is often the killer. Tie to least privilege: allow only explicitly needed flows, log the rest. Mention blast radius: segmentation limits damage.</p>
+    <p><span class="label">Demo Notes:</span> Show a simple 3-zone diagram with arrows for allowed flows; mark “deny all else.”</p>
+    <p><span class="label">Recap:</span> Name your zones, document trust boundaries, allow only what’s needed, log everything crossing zones.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Firewalls and ACL Design</h2>
+    <p><span class="label">Hook:</span> A firewall rule is a contract—write it clearly or expect outages and gaps.</p>
+    <p><span class="label">Script:</span> Contrast packet filter vs stateful vs NGFW. ACL best practices: least privilege, specific src/dst/port/proto, no broad any-any, explicit denies at bottom, log meaningful events. Order matters; cleanup shadowed rules. Change control: test in staging, rollback plan, maintenance windows. Logging: log denies and sensitive allows. Mention app awareness in NGFW but stress fundamentals: clarity and minimalism.</p>
+    <p><span class="label">Demo Notes:</span> Draft rules for web/app/db tiers: 443 in to web, 443/8443 web→app, 5432 app→db, SSH only via bastion. Show a final deny/log.</p>
+    <p><span class="label">Recap:</span> Default deny, tightly scoped allows, log smartly, and review rules regularly.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Lab — Firewall Policy Build</h2>
+    <p><span class="label">Hook:</span> Hands-on: one misplaced rule breaks prod—so we practice safely first.</p>
+    <p><span class="label">Script:</span> State objectives: implement least-privilege rules for a 3-tier app; enable logging; verify flows. Emphasize incremental changes and backups. Validate with curl/psql/icmp and check counters/logs. Document each rule rationale.</p>
+    <p><span class="label">Demo Notes:</span> Create rules live, test success/denies, show log entries for blocked traffic.</p>
+    <p><span class="label">Recap:</span> Small changes + validation = safe changes. Keep rationale with every rule.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: VPNs and Secure Remote Access</h2>
+    <p><span class="label">Hook:</span> Remote access should be a guarded doorway, not a garage left open.</p>
+    <p><span class="label">Script:</span> Compare site-to-site vs remote-access VPNs. IPSec phases (IKE SA, child SA), main concepts (encryption/auth/integrity/PFS). TLS VPN basics; when to pick SSL portals. Hardening: MFA, device posture, split vs full tunnel trade-offs, bastion hosts, logging and geo alerts. Stress least privilege inside the tunnel—VPN ≠ LAN-wide trust.</p>
+    <p><span class="label">Demo Notes:</span> Show a sample IPSec policy; illustrate split vs full tunnel diagrams.</p>
+    <p><span class="label">Recap:</span> Authenticate strongly, minimize routes exposed, and monitor VPN activity.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: IDS/IPS Fundamentals</h2>
+    <p><span class="label">Hook:</span> You can’t block what you can’t see—IDS/IPS turns noise into signals.</p>
+    <p><span class="label">Script:</span> IDS vs IPS; signature vs anomaly; placement (edge, internal, DMZ); tap vs span vs inline. Tuning: reduce false positives, baseline normal traffic, prioritize high-fidelity rules. Alert handling: severities, ownership, and response playbooks. Encryption challenge: TLS visibility limits inspection—pair with endpoint telemetry.</p>
+    <p><span class="label">Demo Notes:</span> Show a sample Snort/Suricata alert; tune a noisy rule; show before/after counts.</p>
+    <p><span class="label">Recap:</span> Good placement + sane tuning + clear playbooks = actionable IDS/IPS.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Lab — Deploy IDS/IPS</h2>
+    <p><span class="label">Hook:</span> See attacks in the wild—on your own lab traffic.</p>
+    <p><span class="label">Script:</span> Objectives: deploy IDS/IPS (e.g., Suricata), feed it traffic, generate benign and malicious samples, tune out noise. Steps: install, load rules, mirror or inline placement, trigger test signatures, adjust thresholds, and record tuned rules.</p>
+    <p><span class="label">Demo Notes:</span> Install Suricata, run test PCAPs, show alerts, disable a noisy sig, re-run to confirm noise reduction.</p>
+    <p><span class="label">Recap:</span> Deploy, observe, tune, retest—continuous improvement beats set-and-forget.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Network Monitoring and Response</h2>
+    <p><span class="label">Hook:</span> Logs without action are just storage costs.</p>
+    <p><span class="label">Script:</span> NetFlow vs PCAP: breadth vs depth. SIEM ingestion basics: normalize, correlate, alert. High-signal events: unusual egress, beaconing patterns, blocked admin ports, new external destinations. Triage flow: validate, contain, eradicate, recover. Stress time sync (NTP) and retention aligned to investigations/compliance.</p>
+    <p><span class="label">Demo Notes:</span> Show a simple dashboard: top talkers, blocked ports, geo map of destinations; walk one alert through a mini-playbook.</p>
+    <p><span class="label">Recap:</span> Collect the right data, surface the right alerts, and respond with clear steps.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Assignment — Secure Network Build</h2>
+    <p><span class="label">Hook:</span> Bring it all together: design, justify, and validate.</p>
+    <p><span class="label">Script:</span> Deliverable: segmented network with firewall rules, VPN access pattern, IDS/IPS placement, and monitoring points. Include diagrams, rule rationale, and a short test/validation plan. Require least privilege and logging on critical flows.</p>
+    <p><span class="label">Demo Notes:</span> Show a sample diagram and a short written rationale for one critical rule plus the tests you’d run.</p>
+    <p><span class="label">Recap:</span> Clear diagrams + concise rationale + validation steps = a defendable design.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Quiz Prep — Network Security</h2>
+    <p><span class="label">Hook:</span> Quick review so the quiz confirms mastery, not memory.</p>
+    <p><span class="label">Script:</span> Revisit zoning, least privilege rules, VPN hardening, IDS/IPS tuning, and monitoring priorities. Remind: always ask “what is allowed, why, and how is it watched?”</p>
+    <p><span class="label">Demo Notes:</span> One-slide “remember this” summary; no live demo needed.</p>
+    <p><span class="label">Recap:</span> Design with intent, enforce with minimal rules, observe with tuned alerts.</p>
+  </div>
+</body>
+</html>
+
+
+
+

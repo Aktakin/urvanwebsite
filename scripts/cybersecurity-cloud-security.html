@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cloud Security — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 950px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Cloud Security — Akinro Tunde</h1>
+  <p>Course focus: Shared responsibility, IAM, cloud networking, data protection, monitoring/detection, incident response, and reviews.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Shared Responsibility Model</h2>
+    <p><span class="label">Hook:</span> In cloud, some walls are yours, some are the provider’s—know the line.</p>
+    <p><span class="label">Script:</span> Explain provider vs customer responsibilities across IaaS/PaaS/SaaS. OS, apps, data, identities are on you; facilities/hardware on provider. Stress misconfig risk (open buckets, wide IAM). Map a few services to who owns what.</p>
+    <p><span class="label">Demo Notes:</span> Show a table of responsibilities for compute/storage/network/IAM.</p>
+    <p><span class="label">Recap:</span> Clarify ownership before controls; most breaches are customer misconfigurations.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Identity and Access Management</h2>
+    <p><span class="label">Hook:</span> IAM is the new perimeter.</p>
+    <p><span class="label">Script:</span> Users vs roles, least privilege, separation of duties, MFA. Groups and policies; deny > allow precedence; permission boundaries; service control policies (conceptual). Key management for API keys; short-lived creds; federation.</p>
+    <p><span class="label">Demo Notes:</span> Create a role with least privilege for S3 read; enforce MFA on a user; show policy simulator.</p>
+    <p><span class="label">Recap:</span> Default deny, scoped policies, MFA/federation, and key hygiene.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Network Security in Cloud</h2>
+    <p><span class="label">Hook:</span> Segmentation still wins—VPCs are your LANs.</p>
+    <p><span class="label">Script:</span> VPC/subnets, route tables, Internet/NAT gateways, Security Groups vs NACLs (stateful vs stateless), private subnets, bastions, VPC endpoints, peering. Restrict management access; log flows.</p>
+    <p><span class="label">Demo Notes:</span> Build a 3-tier VPC: public ALB, private app, private DB; SG rules; enable VPC Flow Logs.</p>
+    <p><span class="label">Recap:</span> Private by default, expose only via front doors, log traffic.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Data Protection and Encryption</h2>
+    <p><span class="label">Hook:</span> Data is the crown jewel—encrypt it and control keys.</p>
+    <p><span class="label">Script:</span> KMS concepts, envelope encryption, key rotation, CMKs vs managed, access controls. S3 security: block public access, bucket policies, object ACLs (avoid), SSE-S3/SSE-KMS, presigned URLs. Backups and versioning.</p>
+    <p><span class="label">Demo Notes:</span> Create a KMS key; encrypt/decrypt example; set S3 block public access and enable default encryption.</p>
+    <p><span class="label">Recap:</span> Encrypt by default, tightly control keys, avoid public buckets.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: Monitoring and Detection</h2>
+    <p><span class="label">Hook:</span> Cloud speed demands cloud-native detection.</p>
+    <p><span class="label">Script:</span> CloudTrail/CloudWatch concepts; GuardDuty-like threat detection; config rules; log centralization; metric filters and alarms. Prioritize alerts: root key use, new admin, public bucket change, unusual locations, excessive denies.</p>
+    <p><span class="label">Demo Notes:</span> Enable logging; create an alarm for root usage; show a sample GuardDuty-style finding.</p>
+    <p><span class="label">Recap:</span> Log everything important, alert on risky changes, and route to responders.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Lab — Secure a Cloud Account</h2>
+    <p><span class="label">Hook:</span> Apply the baseline in one sitting.</p>
+    <p><span class="label">Script:</span> Steps: enable MFA, rotate/delete root keys, create admin role, lock down SGs, block public S3, enable logging/alerts. Validate with a checklist.</p>
+    <p><span class="label">Demo Notes:</span> Walk through console steps; show alerts firing on a test risky action.</p>
+    <p><span class="label">Recap:</span> Baseline first: IAM hygiene, network limits, logging, and alerts.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Incident Response in Cloud</h2>
+    <p><span class="label">Hook:</span> Incidents don’t wait—have a cloud playbook.</p>
+    <p><span class="label">Script:</span> Isolation (SG lockdown, snapshot/AMIs), evidence capture (logs, disk), credential revocation, key rotation, forensic copies, tagging incidents, post-incident cleanup. Automate common actions.</p>
+    <p><span class="label">Demo Notes:</span> Show a playbook flow; lock SG to self, snapshot an instance, rotate keys.</p>
+    <p><span class="label">Recap:</span> Pre-plan isolation and evidence steps; script them where possible.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Assignment — Cloud Security Review</h2>
+    <p><span class="label">Hook:</span> Audit and fix a real environment.</p>
+    <p><span class="label">Script:</span> Review IAM (users, keys, MFA), SGs, S3 exposure, logging/alerts, KMS usage. Deliver findings + remediation plan + validation steps.</p>
+    <p><span class="label">Demo Notes:</span> Show a short report template with severity, evidence, and fix.</p>
+    <p><span class="label">Recap:</span> Reviews need evidence, clear fixes, and retest plans.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Quiz — Cloud Security</h2>
+    <p><span class="label">Hook:</span> Quick check on cloud fundamentals.</p>
+    <p><span class="label">Script:</span> Revisit shared responsibility, IAM least privilege/MFA, private networks, S3/KMS practices, logging/alerts, and IR basics.</p>
+    <p><span class="label">Recap:</span> Own your layer, least privilege everywhere, and watch for risky changes.</p>
+  </div>
+</body>
+</html>
+
+
+
+

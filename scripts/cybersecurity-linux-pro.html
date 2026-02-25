@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Linux Pro — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 980px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Linux Pro — Akinro Tunde</h1>
+  <p>Course focus: Production-grade server deployment, hardening, networking, storage, virtualization, monitoring, DR, and HA.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Server Planning and Architecture</h2>
+    <p><span class="label">Hook:</span> Good servers start with good plans—so you don’t rebuild later.</p>
+    <p><span class="label">Script:</span> Sizing CPU/RAM/storage; workload profiles; distro choice (LTS stability). Partitioning vs LVM. Network layout and IPAM. Config management and golden images. Documentation as a first-class artifact.</p>
+    <p><span class="label">Demo Notes:</span> Show a planning checklist; draft a minimal architecture for a web app stack.</p>
+    <p><span class="label">Recap:</span> Decide, document, then deploy.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Minimal Install and Base Hardening</h2>
+    <p><span class="label">Hook:</span> The less you install, the less you have to defend.</p>
+    <p><span class="label">Script:</span> Minimal ISO, disable unneeded services, secure defaults. Create admin user, sudo config, lock root SSH. Package updates and security repos. Time sync and hostname/domain setup.</p>
+    <p><span class="label">Demo Notes:</span> Install minimal VM, set hostname, enable unattended upgrades, lock root SSH.</p>
+    <p><span class="label">Recap:</span> Start lean; harden before exposure.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Lab — Deploy Base Server</h2>
+    <p><span class="label">Hook:</span> Hands-on to cement the baseline.</p>
+    <p><span class="label">Script:</span> Install minimal, create admin, configure sshd, apply updates, verify services, capture baseline (packages/services).</p>
+    <p><span class="label">Demo Notes:</span> Walk through install; show sshd_config changes; run baseline script.</p>
+    <p><span class="label">Recap:</span> Baseline + verification = repeatable builds.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Security Hardening Fundamentals</h2>
+    <p><span class="label">Hook:</span> Hardening is cheaper than incident response.</p>
+    <p><span class="label">Script:</span> CIS benchmarks concept; remove/disable services; firewall defaults; ssh hardening; patch policy; file permissions sanity; auditd intro.</p>
+    <p><span class="label">Demo Notes:</span> Run a CIS scan tool (e.g., Lynis) and interpret top findings.</p>
+    <p><span class="label">Recap:</span> Baseline hardening is iterative—scan, fix, repeat.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: SELinux and AppArmor</h2>
+    <p><span class="label">Hook:</span> MAC stops lateral damage when DAC is bypassed.</p>
+    <p><span class="label">Script:</span> SELinux modes (enforcing/permissive/disabled); types and contexts; AVC denials; Booleans; AppArmor profiles; when to pick which. Troubleshooting denials without disabling.</p>
+    <p><span class="label">Demo Notes:</span> Show getenforce, audit2allow for a benign denial, setsebool example.</p>
+    <p><span class="label">Recap:</span> Keep MAC enforcing; learn to interpret denials.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: SSH Hardening</h2>
+    <p><span class="label">Hook:</span> SSH is the front door—lock it well.</p>
+    <p><span class="label">Script:</span> Key-only auth, disable root login, fail2ban basics, rate-limiting, strong ciphers/MACs, banners/legal, logging. Bastion/ProxyJump.</p>
+    <p><span class="label">Demo Notes:</span> Harden sshd_config; show fail2ban jail; test blocked attempts.</p>
+    <p><span class="label">Recap:</span> Keys, no root, rate-limit, and watch the logs.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Lab — Comprehensive Hardening</h2>
+    <p><span class="label">Hook:</span> Apply the full stack of controls.</p>
+    <p><span class="label">Script:</span> Apply firewall, SSH hardening, remove services, set SELinux/AppArmor, set audit rules. Validate with scans/logs.</p>
+    <p><span class="label">Demo Notes:</span> Before/after scan deltas; show audit/aide logs for changes.</p>
+    <p><span class="label">Recap:</span> Defense is layered; verify each layer.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Firewalls Advanced</h2>
+    <p><span class="label">Hook:</span> Precise rules beat broad blocks.</p>
+    <p><span class="label">Script:</span> iptables/nftables concepts; firewalld zones; NAT, DNAT, SNAT; rate limiting; connection tracking; service-based rules; logging best practices.</p>
+    <p><span class="label">Demo Notes:</span> Configure firewalld zones + rich rules; show nftables list rules.</p>
+    <p><span class="label">Recap:</span> Keep rules minimal, logged, and documented.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Advanced Firewall Scenarios</h2>
+    <p><span class="label">Hook:</span> Real networks have edge cases.</p>
+    <p><span class="label">Script:</span> DMZ patterns, load balancer considerations, service publishing with least privilege, hairpin NAT, geo/IP reputation caveats.</p>
+    <p><span class="label">Demo Notes:</span> Example DNAT for HTTPS to DMZ host with logging and rate limit.</p>
+    <p><span class="label">Recap:</span> Design flows first, then encode them in rules.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 10: Lab — Network Security Implementation</h2>
+    <p><span class="label">Hook:</span> Put rules to the test.</p>
+    <p><span class="label">Script:</span> Build rules for web/app/db; log denies; test with curl/psql; validate counters; adjust for least privilege.</p>
+    <p><span class="label">Demo Notes:</span> Show traffic tests and log excerpts.</p>
+    <p><span class="label">Recap:</span> Test each flow and confirm logging works.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 11: systemd Deep Dive</h2>
+    <p><span class="label">Hook:</span> Master services and boot to master uptime.</p>
+    <p><span class="label">Script:</span> Units, dependencies, targets; service vs socket activation; overrides; journaling. Security hardening options in unit files (CapabilityBoundingSet, ProtectSystem, etc.).</p>
+    <p><span class="label">Demo Notes:</span> Create/override a service; add hardening directives; check status and logs.</p>
+    <p><span class="label">Recap:</span> Use overrides and hardening knobs to constrain services.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 12: Custom Services</h2>
+    <p><span class="label">Hook:</span> Run your apps like first-class citizens.</p>
+    <p><span class="label">Script:</span> Writing unit files, restart policies, WorkingDirectory/User/Group, environment files. Enabling, masking, templated units.</p>
+    <p><span class="label">Demo Notes:</span> Write a sample web service unit with env file; test restart on failure.</p>
+    <p><span class="label">Recap:</span> Good units are explicit: user, paths, restart, security.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 13: DNS (BIND) Fundamentals</h2>
+    <p><span class="label">Hook:</span> DNS missteps break everything.</p>
+    <p><span class="label">Script:</span> Zones, records (A/AAAA/CNAME/MX/TXT/SRV), forward vs reverse zones, caching vs authoritative. Security: DNSSEC basics.</p>
+    <p><span class="label">Demo Notes:</span> Configure a simple zone in BIND; test with dig.</p>
+    <p><span class="label">Recap:</span> Keep DNS simple, validated, and monitored.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 14: Nginx Deployment</h2>
+    <p><span class="label">Hook:</span> Nginx is your Swiss army knife for web.</p>
+    <p><span class="label">Script:</span> Install, server blocks, SSL/TLS, redirects, gzip, security headers, rate limiting, reverse proxy basics.</p>
+    <p><span class="label">Demo Notes:</span> Set up HTTPS with Let’s Encrypt; add basic security headers.</p>
+    <p><span class="label">Recap:</span> Secure defaults + TLS + headers give strong baseline.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 15: Apache Deployment</h2>
+    <p><span class="label">Hook:</span> Still ubiquitous—know how to harden it.</p>
+    <p><span class="label">Script:</span> Virtual hosts, modules, .htaccess cautions, SSL, mpm tuning, logging, and security headers.</p>
+    <p><span class="label">Demo Notes:</span> Create two vhosts, enable SSL, set mod_security basics (conceptual).</p>
+    <p><span class="label">Recap:</span> Minimize modules, secure SSL, watch logs.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 16: Lab — Production Web Server</h2>
+    <p><span class="label">Hook:</span> Build and secure a real web front.</p>
+    <p><span class="label">Script:</span> Deploy Nginx/Apache, enable TLS, add headers, log to central syslog, limit admin paths. Validate with curl and sslyze-like checks.</p>
+    <p><span class="label">Demo Notes:</span> Show header checks and SSL test output.</p>
+    <p><span class="label">Recap:</span> Ship only what you need; verify with scanners.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 17: Load Balancing with HAProxy</h2>
+    <p><span class="label">Hook:</span> Reliability needs smart distribution.</p>
+    <p><span class="label">Script:</span> Frontend/backend, health checks, algorithms (round robin/leastconn), SSL termination, stick tables, basic WAF notions.</p>
+    <p><span class="label">Demo Notes:</span> Configure two backends; show health checks; fail one node and watch traffic shift.</p>
+    <p><span class="label">Recap:</span> Health checks + clear backends keep uptime high.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 18: LVM</h2>
+    <p><span class="label">Hook:</span> Flexible storage saves rebuilds.</p>
+    <p><span class="label">Script:</span> PV/VG/LV concepts; create/extend/reduce (caution); snapshots; filesystem resize. Backups before shrink!</p>
+    <p><span class="label">Demo Notes:</span> Create VG/LV, format, mount, extend LV+FS live.</p>
+    <p><span class="label">Recap:</span> LVM = flexibility; plan and back up first.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 19: RAID</h2>
+    <p><span class="label">Hook:</span> Redundancy without confusion.</p>
+    <p><span class="label">Script:</span> RAID levels 0/1/5/6/10; mdadm basics; rebuilds; hot spares; monitoring. RAID ≠ backup.</p>
+    <p><span class="label">Demo Notes:</span> Create RAID1 with mdadm; pull a disk (simulated), show degraded/rebuild.</p>
+    <p><span class="label">Recap:</span> Pick level per need; always monitor health.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 20: NFS and Samba</h2>
+    <p><span class="label">Hook:</span> Shared storage without surprises.</p>
+    <p><span class="label">Script:</span> NFS exports, permissions, root_squash, security. Samba shares, users, basic ACLs. Network + auth considerations.</p>
+    <p><span class="label">Demo Notes:</span> Export a directory via NFS; mount and test perms; create Samba share for a group.</p>
+    <p><span class="label">Recap:</span> Least privilege on shares; know who can write.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 21: Lab — Storage Management</h2>
+    <p><span class="label">Hook:</span> Combine LVM, RAID, and sharing.</p>
+    <p><span class="label">Script:</span> Build RAID1, layer LVM, create LV for shared storage, export via NFS, test failover/recovery steps.</p>
+    <p><span class="label">Demo Notes:</span> Show RAID degrade/rebuild; confirm NFS access post-rebuild.</p>
+    <p><span class="label">Recap:</span> Stack carefully; document layers.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 22: Virtualization with KVM/QEMU</h2>
+    <p><span class="label">Hook:</span> Native virtualization for control.</p>
+    <p><span class="label">Script:</span> KVM requirements, libvirt, virt-manager/virsh, networks (nat/bridged), storage pools. Snapshots basics.</p>
+    <p><span class="label">Demo Notes:</span> Create a VM via virt-install; attach ISO; set bridged network.</p>
+    <p><span class="label">Recap:</span> Use libvirt tooling; plan networks up front.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 23: Containers Intro (LXC/Docker Basics)</h2>
+    <p><span class="label">Hook:</span> Lightweight isolation, fast deploys.</p>
+    <p><span class="label">Script:</span> LXC vs Docker basics; images/layers; container networking; minimal security considerations (namespaces/cgroups); not full multi-tenant security.</p>
+    <p><span class="label">Demo Notes:</span> Launch an LXC container; run a Docker container; inspect networking.</p>
+    <p><span class="label">Recap:</span> Containers are fast but need hardening and correct use cases.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 24: Lab — Virtualization & Containers</h2>
+    <p><span class="label">Hook:</span> Mix VMs and containers in one host.</p>
+    <p><span class="label">Script:</span> Create a VM, deploy Docker in it, run a sample app; show resource isolation; snapshot the VM.</p>
+    <p><span class="label">Demo Notes:</span> Show virsh snapshot, docker ps, and network reachability.</p>
+    <p><span class="label">Recap:</span> Layering is fine if you manage resources and updates.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 25: Centralized Logging (rsyslog/syslog-ng)</h2>
+    <p><span class="label">Hook:</span> Central logs = faster incidents.</p>
+    <p><span class="label">Script:</span> Configure remote log forwarding with TLS; facility/priority filters; log rotation; ingestion into SIEM; privacy considerations.</p>
+    <p><span class="label">Demo Notes:</span> Send auth logs to central server; verify receipt and TLS.</p>
+    <p><span class="label">Recap:</span> Centralize, secure, and retain appropriately.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 26: Monitoring with Prometheus/Grafana</h2>
+    <p><span class="label">Hook:</span> Observability for proactive ops.</p>
+    <p><span class="label">Script:</span> Prometheus scrape model; node exporter; basic alerts; Grafana dashboards; alert routing. Focus on CPU/mem/disk/net and service uptime.</p>
+    <p><span class="label">Demo Notes:</span> Stand up Prometheus + node exporter; create a Grafana dashboard; add an alert rule.</p>
+    <p><span class="label">Recap:</span> Start with core metrics, add alerts that are actionable.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 27: Log Analysis & Forensics</h2>
+    <p><span class="label">Hook:</span> Logs after an incident are your timeline.</p>
+    <p><span class="label">Script:</span> Correlate auth + web + system logs; look for anomalies; preservation of evidence; time sync. Basic forensics steps (copy, hash, analyze copies).</p>
+    <p><span class="label">Demo Notes:</span> Trace a mock intrusion through logs; show hash verification of preserved files.</p>
+    <p><span class="label">Recap:</span> Preserve first, analyze second, document always.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 28: Lab — Monitoring & Logging Setup</h2>
+    <p><span class="label">Hook:</span> Build a minimal observability stack.</p>
+    <p><span class="label">Script:</span> Configure exporters, central logs, and a dashboard; trigger a test alert; tune noise.</p>
+    <p><span class="label">Demo Notes:</span> Show alert firing on CPU spike; adjust threshold.</p>
+    <p><span class="label">Recap:</span> Observability must be tuned, not just installed.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 29: Backup Strategies</h2>
+    <p><span class="label">Hook:</span> Backups are worthless until restored.</p>
+    <p><span class="label">Script:</span> Full/incremental/differential; rotation (GFS); encryption; offsite; verification; RPO/RTO alignment. Tools: rsync/tar + cron; snapshot vs file-level.</p>
+    <p><span class="label">Demo Notes:</span> Create a tar backup; verify restore to temp path; show checksum.</p>
+    <p><span class="label">Recap:</span> Define objectives, test restores, document.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 30: Disaster Recovery Planning</h2>
+    <p><span class="label">Hook:</span> DR is the worst day plan.</p>
+    <p><span class="label">Script:</span> DR vs backup; runbooks; comms plan; roles; tabletop exercises; staging recovery infra; data classification; prioritization.</p>
+    <p><span class="label">Demo Notes:</span> Sketch a DR runbook outline; show a simple RACI for incidents.</p>
+    <p><span class="label">Recap:</span> Practice DR before you need it.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 31: High Availability Concepts</h2>
+    <p><span class="label">Hook:</span> HA keeps services alive when parts fail.</p>
+    <p><span class="label">Script:</span> Active/active vs active/passive; clustering basics; quorum; fencing; split-brain risks; load balancer + health checks; data replication considerations.</p>
+    <p><span class="label">Demo Notes:</span> Conceptual demo: two-node service behind HAProxy; show failover.</p>
+    <p><span class="label">Recap:</span> HA needs clear failure detection and safe failover paths.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 32: Lab — Backup and DR Implementation</h2>
+    <p><span class="label">Hook:</span> Prove you can restore.</p>
+    <p><span class="label">Script:</span> Take a backup, simulate loss, restore to a clean system; measure RTO/RPO; document gaps.</p>
+    <p><span class="label">Demo Notes:</span> Delete a test file, restore it; time the process.</p>
+    <p><span class="label">Recap:</span> DR success = tested restores + measured times.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 33: Performance Tuning</h2>
+    <p><span class="label">Hook:</span> Tune only with data.</p>
+    <p><span class="label">Script:</span> sysctl basics (net.core, vm.*), I/O scheduler notes, CPU governor, caching layers, app-level tuning pointers. Warn against random tweaks.</p>
+    <p><span class="label">Demo Notes:</span> Show reading/writing a sysctl; revert; measure a simple before/after metric.</p>
+    <p><span class="label">Recap:</span> Measure → change → measure → decide.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 34: Troubleshooting Methodology</h2>
+    <p><span class="label">Hook:</span> A method beats panic.</p>
+    <p><span class="label">Script:</span> Define problem, gather data, form hypotheses, test one change at a time, verify, document. Use logs, metrics, recent changes, and rollback plans.</p>
+    <p><span class="label">Demo Notes:</span> Walk a mock incident: web down → check health → logs → config diff → fix.</p>
+    <p><span class="label">Recap:</span> Process prevents thrash; document fixes.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 35: Final Project — Production Server Deployment</h2>
+    <p><span class="label">Hook:</span> Ship a secure, monitored, documented server.</p>
+    <p><span class="label">Script:</span> Requirements: hardened OS, firewall, SSH hardening, web stack, monitoring/logging, backup plan, documentation. Provide validation steps and a rollback plan.</p>
+    <p><span class="label">Demo Notes:</span> Present the final build, run health checks, show logs and monitoring dashboards.</p>
+    <p><span class="label">Recap:</span> A production server = security + reliability + observability + docs.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 36: Linux Pro Certification Exam (Prep)</h2>
+    <p><span class="label">Hook:</span> Final confidence check.</p>
+    <p><span class="label">Script:</span> Remind key pillars: hardening, firewalling, services, storage, virtualization, monitoring, DR/HA, troubleshooting. Encourage reviewing runbooks and checklists.</p>
+    <p><span class="label">Recap:</span> You’re ready—practice and verify.</p>
+  </div>
+</body>
+</html>
+
+
+
+

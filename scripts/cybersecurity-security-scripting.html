@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Security Scripting — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 950px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Security Scripting — Akinro Tunde</h1>
+  <p>Course focus: Automate security tasks with Python and Bash—log parsing, alerting, recon, enrichment, and incident helpers.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Python for Security Basics</h2>
+    <p><span class="label">Hook:</span> With a few imports, Python becomes your security multitool.</p>
+    <p><span class="label">Script:</span> Virtualenv basics, dependencies pinning; requests for HTTP, json for parsing, argparse for CLIs. Logging module for structured logs. Emphasize safe error handling and timeouts/retries in requests.</p>
+    <p><span class="label">Demo Notes:</span> Build a tiny CLI that fetches a URL, parses JSON, handles errors, and prints a summary.</p>
+    <p><span class="label">Recap:</span> Set envs, handle errors, log clearly—foundation for every tool.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Bash Automation Refresh</h2>
+    <p><span class="label">Hook:</span> Bash glues tools together faster than you can code them.</p>
+    <p><span class="label">Script:</span> Pipelines, xargs, jq usage, set -euo pipefail, noclobber, quoting. Cron basics. When to drop into Python vs stay in Bash.</p>
+    <p><span class="label">Demo Notes:</span> Pipe log lines through grep -> jq -> summarize counts; cron a script safely.</p>
+    <p><span class="label">Recap:</span> Use Bash for glue, Python for logic-heavy tasks.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Log Parsing and Alerting</h2>
+    <p><span class="label">Hook:</span> Raw logs are noise—scripts turn them into signals.</p>
+    <p><span class="label">Script:</span> Parse syslog/auth logs; detect patterns (e.g., repeated SSH fails, sudo misuse). Deduplicate noisy events. Send alerts via email/Slack webhook. Include rate limiting and cooldowns.</p>
+    <p><span class="label">Demo Notes:</span> Python script reading auth.log, counting failed SSH per IP, alerting when threshold exceeded; show a Slack webhook payload.</p>
+    <p><span class="label">Recap:</span> Pattern → threshold → alert → avoid spam with cooldowns.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Lab — Build a Log Monitor</h2>
+    <p><span class="label">Hook:</span> Make a monitor you can drop on any server.</p>
+    <p><span class="label">Script:</span> Tail logs safely, parse lines, track counters, alert once per interval. Config via JSON/YAML; include dry-run mode.</p>
+    <p><span class="label">Demo Notes:</span> Run the monitor, trigger failed SSHs, show alert, show logs of actions.</p>
+    <p><span class="label">Recap:</span> Configurable, quiet when healthy, loud when needed.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: Network Scanning Automation</h2>
+    <p><span class="label">Hook:</span> Automated recon saves hours.</p>
+    <p><span class="label">Script:</span> Wrap nmap, choose sane defaults, output to XML/JSON, parse with Python to summarize open ports and services. Add exclusions, timeouts, and tagging.</p>
+    <p><span class="label">Demo Notes:</span> Run nmap via script, parse results, print a concise report; save to CSV.</p>
+    <p><span class="label">Recap:</span> Standardize scans; always parse and store results.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Lab — Automated Recon Tool</h2>
+    <p><span class="label">Hook:</span> One command to get a clean recon report.</p>
+    <p><span class="label">Script:</span> Accept targets, run nmap profiles, parse findings, output HTML/Markdown, include timestamps and command used. Add basic error handling and retry light scans if needed.</p>
+    <p><span class="label">Demo Notes:</span> Execute tool, open the generated report, highlight top services.</p>
+    <p><span class="label">Recap:</span> Repeatable recon with reports = faster follow-on testing.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: API Integrations for Enrichment</h2>
+    <p><span class="label">Hook:</span> External intel makes your alerts actionable.</p>
+    <p><span class="label">Script:</span> Use VirusTotal or Shodan APIs; handle rate limits, retries with backoff, and API key management via env vars. Enrich IPs/domains/hashes and merge into alerts.</p>
+    <p><span class="label">Demo Notes:</span> Enrich an IOC list, show merged output with reputation and tags.</p>
+    <p><span class="label">Recap:</span> Enrichment must be reliable: keys safe, errors handled, limits respected.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Assignment — Incident Helper</h2>
+    <p><span class="label">Hook:</span> Build a responder’s sidekick.</p>
+    <p><span class="label">Script:</span> Requirements: take IOCs, enrich via APIs, fetch recent logs around events, summarize findings, produce a short report. Include config, logging, and safe defaults.</p>
+    <p><span class="label">Demo Notes:</span> Run the tool on sample IOCs; show the report; highlight errors handled.</p>
+    <p><span class="label">Recap:</span> A good helper saves responders time and mistakes.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Quiz — Security Scripting</h2>
+    <p><span class="label">Hook:</span> Check the essentials before building more.</p>
+    <p><span class="label">Script:</span> Revisit error handling, logging, rate limits, parsing, and safe cron practices.</p>
+    <p><span class="label">Recap:</span> Reliable + safe + clear outputs = scripts you can trust.</p>
+  </div>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Linux Fundamentals — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 950px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Linux Fundamentals — Akinro Tunde</h1>
+  <p>Course focus: Advanced text processing, scripting, networking commands, monitoring, and automation.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Advanced Text Processing with grep</h2>
+    <p><span class="label">Hook:</span> Logs are gold—grep is your first pickaxe.</p>
+    <p><span class="label">Script:</span> Cover regex essentials: literals, ., *, +, ?, [], (), anchors ^ $. Explain flags: -i, -v, -n, -r, -A/-B/-C. Show pipelines combining cat/tail with grep for live log triage. Stress quoting patterns to avoid shell expansion.</p>
+    <p><span class="label">Demo Notes:</span> Search auth.log for failed SSH; use -A2 -B2 context; show grep -r on a directory; highlight matches.</p>
+    <p><span class="label">Recap:</span> Precise patterns + context flags = fast signal extraction.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: sed Mastery</h2>
+    <p><span class="label">Hook:</span> sed edits streams without opening an editor—perfect for automation.</p>
+    <p><span class="label">Script:</span> Syntax: sed 's/find/replace/flags'. Flags: g, i, number-limits. Deletion d, print p, quit q, in-place -i (warn about backups). Use addressing: line ranges, patterns. Caution on destructive changes; recommend backups/testing.</p>
+    <p><span class="label">Demo Notes:</span> Replace “PermitRootLogin yes”→“no” in sshd_config copy; delete blank lines; print matching lines only.</p>
+    <p><span class="label">Recap:</span> Target precisely, test first, then in-place.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: awk for Data Extraction</h2>
+    <p><span class="label">Hook:</span> awk is a mini data engine built into your shell.</p>
+    <p><span class="label">Script:</span> Fields ($1,$2...), FS/OFS, NR, NF. Patterns vs actions: pattern { action }. Common tasks: column selection, sums/averages, filtering. Use -F for custom delimiters. Mention built-ins (toupper, length).</p>
+    <p><span class="label">Demo Notes:</span> Parse /etc/passwd usernames; sum response sizes from web logs; filter status != 200.</p>
+    <p><span class="label">Recap:</span> Define fields, filter, then aggregate—awk shines on structured text.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Lab — Log Analysis Tools</h2>
+    <p><span class="label">Hook:</span> Turn raw logs into answers.</p>
+    <p><span class="label">Script:</span> Task: extract top talkers/IPs, count error rates, find spikes. Combine grep+awk+sort+uniq. Validate by comparing totals before/after filters.</p>
+    <p><span class="label">Demo Notes:</span> Analyze nginx access.log: count 500s, list top 10 IPs, find busiest minute.</p>
+    <p><span class="label">Recap:</span> Pipelines = speed. Save your one-liners for reuse.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: Regex Deep Dive</h2>
+    <p><span class="label">Hook:</span> Better patterns = fewer false alarms.</p>
+    <p><span class="label">Script:</span> Character classes, alternation |, groups and backrefs, word boundaries \b, greedy vs non-greedy (where supported), escaping. Focus on POSIX ERE used by grep -E.</p>
+    <p><span class="label">Demo Notes:</span> Build a regex to match IPv4; another to match email-like strings; test with grep -E.</p>
+    <p><span class="label">Recap:</span> Write, test, iterate—regexes need validation.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Advanced Process Management</h2>
+    <p><span class="label">Hook:</span> Know what runs, who owns it, and how it behaves.</p>
+    <p><span class="label">Script:</span> ps aux vs ps -ef; top/htop views; process states; PIDs/PPIDs; signals (TERM vs KILL); nice/renice. Watch out for zombies and runaways.</p>
+    <p><span class="label">Demo Notes:</span> Launch a sleep, background it, find it with ps, nice it, then kill it gracefully.</p>
+    <p><span class="label">Recap:</span> Prefer TERM, inspect before KILL; manage priorities thoughtfully.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Job Control & Background Tasks</h2>
+    <p><span class="label">Hook:</span> Keep shells tidy and tasks running.</p>
+    <p><span class="label">Script:</span> fg/bg/jobs, &, nohup, disown. screen/tmux overview for persistence. Caution about output redirection and log locations.</p>
+    <p><span class="label">Demo Notes:</span> Start a long ping, bg it, show jobs, bring fg, nohup a tail.</p>
+    <p><span class="label">Recap:</span> Control jobs cleanly; use tmux for reliability.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Lab — Process Control & Monitoring</h2>
+    <p><span class="label">Hook:</span> Stabilize a noisy system.</p>
+    <p><span class="label">Script:</span> Identify CPU hogs, memory leaks, and stuck processes; renice; terminate safely. Verify improvements with top/htop and logs.</p>
+    <p><span class="label">Demo Notes:</span> Create a stress process, observe, renice, and terminate; show before/after metrics.</p>
+    <p><span class="label">Recap:</span> Measure, act, re-measure—don’t guess.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Shell Scripting Fundamentals</h2>
+    <p><span class="label">Hook:</span> Scripts turn repeat work into one-click tasks.</p>
+    <p><span class="label">Script:</span> Shebang, exec perms, variables, quoting rules, command substitution, set -e/-u basics, echo vs printf. Emphasize readability and comments.</p>
+    <p><span class="label">Demo Notes:</span> Write a script that greets with hostname, date, and current user.</p>
+    <p><span class="label">Recap:</span> Start small, keep safe defaults, document intent.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 10: Variables and Data Types</h2>
+    <p><span class="label">Hook:</span> Handling input safely avoids surprise bugs.</p>
+    <p><span class="label">Script:</span> Positional params $1…; shift; arrays; arithmetic with $(( )); string ops; environment vs local vars; export. Input validation patterns.</p>
+    <p><span class="label">Demo Notes:</span> Script that accepts a filename and a threshold, validates both, and prints file size.</p>
+    <p><span class="label">Recap:</span> Validate inputs, quote expansions, prefer explicitness.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 11: Conditionals</h2>
+    <p><span class="label">Hook:</span> Decisions drive automation quality.</p>
+    <p><span class="label">Script:</span> test/[ ] vs [[ ]]; string and numeric comparisons; file tests (-f, -d, -x, -s); case statements for clean branching.</p>
+    <p><span class="label">Demo Notes:</span> File existence check; case on user choice (start/stop/status).</p>
+    <p><span class="label">Recap:</span> Use [[ ]] for safety; case for clarity on multiple options.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 12: Loops (for/while/until)</h2>
+    <p><span class="label">Hook:</span> Loops power bulk actions.</p>
+    <p><span class="label">Script:</span> for over lists/globs; while reading files; until for retry logic; break/continue; IFS considerations.</p>
+    <p><span class="label">Demo Notes:</span> Loop over users to report home dir sizes; while-read to parse a CSV.</p>
+    <p><span class="label">Recap:</span> Watch IFS and quoting; avoid useless cat; test with small sets first.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 13: Lab — Scripting Basics Practice</h2>
+    <p><span class="label">Hook:</span> Reinforce with a mini toolbox.</p>
+    <p><span class="label">Script:</span> Build a menu script: show logs, search term, archive old logs. Validate inputs, log actions, handle errors gracefully.</p>
+    <p><span class="label">Demo Notes:</span> Run through each menu option, show outputs and logs.</p>
+    <p><span class="label">Recap:</span> Menus + validation + logging = user-friendly scripts.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 14: Functions in Bash</h2>
+    <p><span class="label">Hook:</span> Functions make scripts maintainable.</p>
+    <p><span class="label">Script:</span> Define/call functions, params ($1…), local vars, return codes, DRY patterns. Organize scripts into logical units.</p>
+    <p><span class="label">Demo Notes:</span> Refactor the menu script to use functions per action.</p>
+    <p><span class="label">Recap:</span> Small, focused functions increase clarity and reuse.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 15: Error Handling & Debugging</h2>
+    <p><span class="label">Hook:</span> Scripts fail—plan for it.</p>
+    <p><span class="label">Script:</span> set -euo pipefail pattern; trap for cleanup; exit codes; logging errors; bash -x for debug; avoiding masking errors.</p>
+    <p><span class="label">Demo Notes:</span> Add trap to clean temp files; show failure path and cleanup firing.</p>
+    <p><span class="label">Recap:</span> Fail fast, clean up, and log why.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 16: File Operations in Scripts</h2>
+    <p><span class="label">Hook:</span> Reliable file handling prevents data loss.</p>
+    <p><span class="label">Script:</span> Read/write safely, append vs overwrite, temp files (mktemp), permissions (umask), checking free space. Avoid clobbering with noclobber (set -o noclobber).</p>
+    <p><span class="label">Demo Notes:</span> Create temp file, write logs, set correct perms, move atomically.</p>
+    <p><span class="label">Recap:</span> Use temp + atomic moves for safe writes.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 17: Lab — Advanced Automation Scripts</h2>
+    <p><span class="label">Hook:</span> Build real helpers you’d actually keep.</p>
+    <p><span class="label">Script:</span> Project ideas: backup script (tar+gzip+date), log rotation helper, system health report. Require config via vars, logging, and exit codes.</p>
+    <p><span class="label">Demo Notes:</span> Build a system health report script: uptime, load, disk, memory, top 5 CPU processes.</p>
+    <p><span class="label">Recap:</span> Configurable, logged, and safe defaults make scripts production-friendly.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 18: Network Commands Essentials</h2>
+    <p><span class="label">Hook:</span> Network triage starts at the CLI.</p>
+    <p><span class="label">Script:</span> ping, traceroute, dig/nslookup, host, ss/netstat basics, curl for HTTP checks. Discuss DNS resolution path and common errors.</p>
+    <p><span class="label">Demo Notes:</span> ping + traceroute to a host; dig A + MX; ss -tuna to view listeners; curl -I to check headers.</p>
+    <p><span class="label">Recap:</span> Small commands, big insight—chain them before deeper tools.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 19: SSH Configuration & Keys</h2>
+    <p><span class="label">Hook:</span> Secure remote access is table stakes.</p>
+    <p><span class="label">Script:</span> ssh keygen, pubkey auth, permissions on ~/.ssh, ssh-agent, config file (Host, HostName, User, IdentityFile, Port). Hardening: disable password login, restrict root, use ProxyJump/bastion.</p>
+    <p><span class="label">Demo Notes:</span> Generate key, add to authorized_keys, use ssh -i and ssh config entries.</p>
+    <p><span class="label">Recap:</span> Keys > passwords; configs reduce errors.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 20: File Transfer (SCP, RSYNC, SFTP)</h2>
+    <p><span class="label">Hook:</span> Move data safely and efficiently.</p>
+    <p><span class="label">Script:</span> scp basics; rsync advantages (delta, resume, perms, --delete caution); SFTP interactive use. Stress verifying destinations and using dry-runs.</p>
+    <p><span class="label">Demo Notes:</span> rsync -av --progress source dest; scp single file; sftp get/put.</p>
+    <p><span class="label">Recap:</span> Prefer rsync for robust transfers; dry-run before destructive syncs.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 21: Lab — Network Operations</h2>
+    <p><span class="label">Hook:</span> Combine access + transfer + troubleshooting.</p>
+    <p><span class="label">Script:</span> Set up key-based SSH, copy files with rsync, verify with checksums, troubleshoot a failed connection (firewall/DNS/keys).</p>
+    <p><span class="label">Demo Notes:</span> Attempt a blocked SSH, show error, fix security group/firewall, reconnect.</p>
+    <p><span class="label">Recap:</span> End-to-end thinking: identity, path, policy, verification.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 22: System Monitoring Tools</h2>
+    <p><span class="label">Hook:</span> Monitor before there’s a fire.</p>
+    <p><span class="label">Script:</span> top/htop, iotop, vmstat, iostat, sar. What each measures and when to use. Identify CPU vs IO vs memory bottlenecks.</p>
+    <p><span class="label">Demo Notes:</span> Run vmstat 1; iostat 1; interpret key columns; correlate with top.</p>
+    <p><span class="label">Recap:</span> Pick the right tool for the symptom; look for trends, not single spikes.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 23: Disk Usage and Management</h2>
+    <p><span class="label">Hook:</span> Running out of disk can halt everything.</p>
+    <p><span class="label">Script:</span> df -h for mounts; du -sh for sizes; find large files; lsof +L1 for deleted-open files; basics of mount/umount and filesystem types.</p>
+    <p><span class="label">Demo Notes:</span> du -sh * in /var; find /var/log -size +100M; lsof +L1 to find lingering deletes.</p>
+    <p><span class="label">Recap:</span> Measure, locate, remediate—then prevent with monitoring.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 24: System Logs and Logging</h2>
+    <p><span class="label">Hook:</span> Logs tell you who, what, and when—if you know where to look.</p>
+    <p><span class="label">Script:</span> /var/log layout; journalctl basics (filters by unit, time, priority); rsyslog/syslog-ng concept; log rotation (logrotate). Stress time sync.</p>
+    <p><span class="label">Demo Notes:</span> journalctl -u ssh; journalctl --since -1h; show rotated logs.</p>
+    <p><span class="label">Recap:</span> Know your log homes, filter fast, and rotate safely.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 25: Cron Jobs and Scheduling</h2>
+    <p><span class="label">Hook:</span> Reliability comes from automation on a schedule.</p>
+    <p><span class="label">Script:</span> crontab syntax, environment, PATH issues, stdout/stderr mail, testing schedules, systemd timers vs cron. Safety: absolute paths, logging outputs.</p>
+    <p><span class="label">Demo Notes:</span> Create a cron entry to run a health script every 5 minutes; test with run-now.</p>
+    <p><span class="label">Recap:</span> Be explicit with paths/env, log everything cron runs.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 26: Lab — System Monitoring Setup</h2>
+    <p><span class="label">Hook:</span> Build a lightweight monitoring stack.</p>
+    <p><span class="label">Script:</span> Set up scripts to log CPU/mem/disk; cron them; alert on thresholds (email/Slack). Validate by forcing a resource spike.</p>
+    <p><span class="label">Demo Notes:</span> Configure a cron to run vmstat and send summary; trigger stress; show alert.</p>
+    <p><span class="label">Recap:</span> Collect → alert → verify. Keep it simple and clear.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 27: Assignment — Complete System Monitor</h2>
+    <p><span class="label">Hook:</span> Deliver a usable tool.</p>
+    <p><span class="label">Script:</span> Requirements: configurable thresholds, logs, optional alerts, clean output. Include disk checks, process list, top talkers, and recent auth events. Provide README and sample config.</p>
+    <p><span class="label">Demo Notes:</span> Run the final script, show outputs, adjust a threshold and rerun.</p>
+    <p><span class="label">Recap:</span> Usability + documentation turns a script into a tool.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 28: Quiz — Linux Fundamentals Mastery</h2>
+    <p><span class="label">Hook:</span> Final check on everything you’ve built.</p>
+    <p><span class="label">Script:</span> Remind to review text processing, scripting safety, networking commands, monitoring signals, and cron gotchas.</p>
+    <p><span class="label">Recap:</span> Fundamentals + safety + repetition = confidence.</p>
+  </div>
+</body>
+</html>
+
+
+
+

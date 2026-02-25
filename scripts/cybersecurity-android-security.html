@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Android Mobile Security — Video Scripts</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #0b1221; padding: 24px; max-width: 950px; margin: auto; }
+    h1, h2 { color: #0b4f8a; }
+    h2 { margin-top: 28px; }
+    .lesson { margin-bottom: 28px; }
+    .label { font-weight: bold; }
+    p { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Android Mobile Security — Akinro Tunde</h1>
+  <p>Course focus: Android security model, mobile threats, secure components, storage, network security, analysis, and hardening.</p>
+
+  <div class="lesson">
+    <h2>Lesson 1: Android Security Model</h2>
+    <p><span class="label">Hook:</span> Every Android app lives in its own sandbox—use it or lose it.</p>
+    <p><span class="label">Script:</span> Explain sandboxing per UID, app signing and trust, permission model (install-time vs runtime), SELinux enforcing on Android, verified boot, Play Protect basics. Stress least privilege for permissions; avoid dangerous permissions unless essential.</p>
+    <p><span class="label">Demo Notes:</span> Show app info page with permissions; logcat SELinux denials example.</p>
+    <p><span class="label">Recap:</span> Sandbox + signing + SELinux are core; keep permissions minimal.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Mobile Threat Landscape & OWASP Mobile Top 10</h2>
+    <p><span class="label">Hook:</span> Most mobile attacks exploit misconfigurations, not zero-days.</p>
+    <p><span class="label">Script:</span> Common threats: repackaged apps, malware, phishing overlays, rooted/jailbroken risks, insecure comms, weak storage. Walk through OWASP Mobile Top 10 highlights (auth issues, crypto failures, insecure comms, code tampering). Tie to threat modeling: device, app, network, user.</p>
+    <p><span class="label">Demo Notes:</span> Show an OWASP list and map a few to real-world incidents.</p>
+    <p><span class="label">Recap:</span> Know the top risks and design controls for each.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Secure App Components & IPC</h2>
+    <p><span class="label">Hook:</span> Leaky components expose data across apps.</p>
+    <p><span class="label">Script:</span> Activities, Services, Broadcast Receivers, Content Providers; exported vs non-exported; permissions on components; PendingIntent safety; avoiding implicit intents for sensitive actions; securing content providers with permissions and parameter validation.</p>
+    <p><span class="label">Demo Notes:</span> Show AndroidManifest snippets marking components non-exported; secure a ContentProvider with permissions.</p>
+    <p><span class="label">Recap:</span> Default to non-exported; gate IPC with proper permissions and validation.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 4: Storage and Data Protection</h2>
+    <p><span class="label">Hook:</span> On-device data is loot—encrypt and minimize.</p>
+    <p><span class="label">Script:</span> Android Keystore, encrypted shared prefs, scoped storage, avoid storing secrets in code/assets, backups considerations, clipboard risks. Minimize PII, use tokenization, and expire sensitive data.</p>
+    <p><span class="label">Demo Notes:</span> Store a key in Keystore; use EncryptedSharedPreferences; show scoped storage access.</p>
+    <p><span class="label">Recap:</span> Encrypt, minimize, and control access to local data.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 5: Network Security for Mobile</h2>
+    <p><span class="label">Hook:</span> Most attacks hit the wire—protect the channel.</p>
+    <p><span class="label">Script:</span> TLS everywhere; validate certs; Network Security Config; pinning basics and fallbacks; block cleartext; protect against MITM. Handle captive portals gracefully.</p>
+    <p><span class="label">Demo Notes:</span> Show a Network Security Config that enforces TLS and pins a CA; test a blocked cleartext call.</p>
+    <p><span class="label">Recap:</span> Enforce TLS, validate strictly, and pin for critical flows.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 6: Lab — TLS Pinning Implementation</h2>
+    <p><span class="label">Hook:</span> Prove your app rejects impostor certs.</p>
+    <p><span class="label">Script:</span> Implement pinning, attempt MITM with a custom CA, observe failure; show proper error handling for users.</p>
+    <p><span class="label">Demo Notes:</span> Use a sample app with pinning; run a proxy with an injected CA; show request failure.</p>
+    <p><span class="label">Recap:</span> Pinning works when attackers’ certs fail—verify that in tests.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 7: Static and Dynamic Analysis</h2>
+    <p><span class="label">Hook:</span> Assume others will pick apart your app—see what they see.</p>
+    <p><span class="label">Script:</span> Static: apktool, JADX, manifest review, hardcoded secrets hunt. Dynamic: Frida basics, runtime hooks, monitoring network calls, logging. Safety tips: test in lab devices/emulators.</p>
+    <p><span class="label">Demo Notes:</span> Decompile an APK, find exposed components; attach Frida script to log function calls.</p>
+    <p><span class="label">Recap:</span> Regularly self-review with static + dynamic tools to catch leaks.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 8: Lab — Analyze an APK</h2>
+    <p><span class="label">Hook:</span> Practice red-teaming your own app.</p>
+    <p><span class="label">Script:</span> Steps: decompile, inspect manifest for exported components, search for keys/URLs, check network config, run basic Frida hook to observe a function. Document findings.</p>
+    <p><span class="label">Demo Notes:</span> Walk through one APK, note risks, propose mitigations.</p>
+    <p><span class="label">Recap:</span> Analysis informs hardening—capture findings and fixes.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 9: Assignment — Secure an App</h2>
+    <p><span class="label">Hook:</span> Turn findings into fixes.</p>
+    <p><span class="label">Script:</span> Take a sample app: lock down exported components, enforce TLS/pinning, move secrets to Keystore, add logging for security events, produce a checklist. Validate with re-analysis.</p>
+    <p><span class="label">Demo Notes:</span> Show before/after manifest and network config; retest with MITM.</p>
+    <p><span class="label">Recap:</span> Hardening is iterative: find, fix, verify, repeat.</p>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 10: Quiz — Android Security</h2>
+    <p><span class="label">Hook:</span> Quick check on the essentials.</p>
+    <p><span class="label">Script:</span> Revisit sandboxing, permissions, secure components, storage, TLS/pinning, analysis practices.</p>
+    <p><span class="label">Recap:</span> Least privilege, secure channels, protect secrets, and validate with testing.</p>
+  </div>
+</body>
+</html>
+
+
+
+
