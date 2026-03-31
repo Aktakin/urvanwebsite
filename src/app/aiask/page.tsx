@@ -140,9 +140,9 @@ export default function AiAskPage() {
   const hasImage = useMemo(() => !!uploadedImagePreview, [uploadedImagePreview]);
 
   return (
-    <div className="min-h-screen pt-24 pb-12">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-12 px-3 sm:px-0">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-white/5 border border-white/10 rounded-2xl p-6">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="urvan-card p-6">
           <p className="text-xs uppercase tracking-wide text-urvan-200 font-semibold">AiAsk</p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1 flex items-center gap-2">
             <Sparkles size={22} className="text-urvan-200" />
@@ -154,7 +154,7 @@ export default function AiAskPage() {
         </motion.div>
 
         <div className="grid lg:grid-cols-[1.7fr_1fr] gap-6">
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 h-[70vh] flex flex-col">
+          <div className="urvan-card flex h-[min(70dvh,32rem)] sm:h-[65dvh] lg:h-[70vh] min-h-[280px] flex-col p-4">
             <div className="flex-1 overflow-y-auto space-y-3 pr-1">
               {messages.map((msg) => (
                 <div
@@ -214,7 +214,7 @@ export default function AiAskPage() {
           </div>
 
           <div className="space-y-4">
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div className="urvan-card p-4">
               <p className="text-sm text-white font-semibold mb-2">Quick Prompts</p>
               <div className="space-y-2">
                 {quickPrompts.map((prompt) => (
@@ -229,7 +229,7 @@ export default function AiAskPage() {
               </div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3">
+            <div className="urvan-card space-y-3 p-4">
               <p className="text-sm text-white font-semibold">Uploaded Image</p>
               {hasImage ? (
                 <>

@@ -57,15 +57,15 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-16 px-3 sm:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between mb-12"
+          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-12 min-w-0"
         >
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-4 min-w-0">
             <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center">
               <Shield className="w-7 h-7 text-white" />
             </div>
@@ -90,7 +90,7 @@ export default function AdminDashboard() {
           transition={{ delay: 0.1 }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
         >
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-urvan-500/20 flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-urvan-300" />
@@ -100,7 +100,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Total Courses</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
                 <Video className="w-5 h-5 text-purple-400" />
@@ -110,7 +110,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Total Lessons</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
                 <Upload className="w-5 h-5 text-green-400" />
@@ -120,7 +120,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Videos Uploaded</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
                 <Users className="w-5 h-5 text-orange-400" />
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
                   transition={{ delay: 0.4 + index * 0.05 }}
                 >
                   <Link href={`/admin/courses/${module.id}`}>
-                    <div className="group p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:border-white/20 transition-all cursor-pointer">
+                    <div className="group urvan-card urvan-card--interactive cursor-pointer p-5">
                       <div className="flex items-start justify-between mb-4">
                         <div className={`w-12 h-12 rounded-xl ${colors.bg} flex items-center justify-center`}>
                           <BookOpen className={`w-6 h-6 ${colors.color}`} />
@@ -247,7 +247,7 @@ export default function AdminDashboard() {
           className="mt-12"
         >
           <h2 className="font-display text-xl font-bold text-white mb-6">Recent Uploads</h2>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
+          <div className="urvan-card overflow-hidden">
             {Object.entries(uploadedVideos).length > 0 ? (
               <div className="divide-y divide-white/5">
                 {Object.entries(uploadedVideos).slice(0, 5).map(([key, video]) => (

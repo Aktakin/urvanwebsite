@@ -48,6 +48,11 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Availability means systems and data stay accessible when needed. A Denial-of-Service (DoS) attack tries to make a service unavailable by overwhelming it with traffic. Distributed DoS (DDoS) uses many machines (e.g. a botnet) to flood the target. Defenses include rate limiting, filtering bad traffic, and using DDoS mitigation services. Understanding availability reminds us that security is not only about secrecy—keeping services running matters too.',
       },
       {
+        heading: 'DAD: The Opposite of CIA (Attacker View)',
+        content:
+          'If the CIA triad describes what defenders want (Confidentiality, Integrity, Availability), DAD summarizes what attackers aim for: Disclosure, Alteration, and Destruction/Denial. Disclosure means exposing information that should be secret (e.g. leaking passwords or medical records) — the opposite of confidentiality. Alteration means changing data without authorization (e.g. modifying logs, bank balances, or configuration files) — the opposite of integrity. Destruction/Denial means deleting data or making systems unavailable (e.g. ransomware that wipes files, or DDoS that takes a site offline) — the opposite of availability. Remembering CIA vs DAD helps you think in pairs: for every security goal, imagine what an attacker would try to do to break it.',
+      },
+      {
         heading: 'Core Principles and Ethical Hacking Intro',
         content:
           'Everything you do in security should be authorized. Ethical hacking (penetration testing) means testing systems with permission to find weaknesses before attackers do. Your authorized pentest permission—from your employer, a bug bounty program, or your own lab—is what makes practice legal and safe. This course and the AKT labs are designed for safe, authorized practice. Remember: no testing of systems you do not own or have explicit permission to test.',
@@ -218,45 +223,186 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
   if (lesson.id === 'c-fab-4') {
     return [
       {
-        heading: 'Module 1: Foundations — Your First Defense: Passwords, MFA & Encryption',
+        heading: 'Module 1: Foundations — Social Engineering & Your First Line of Defence',
         content:
-          'This lesson is a comprehensive theoretical guide—pure theory, no labs or commands. For authorized cybersecurity pros: understand the foundations before ethical pentesting. It builds on MITM theory from Lesson 3: these three defenses are your first line of defense against credential theft, brute-force, and traffic interception.',
+          'This lesson is pure theory—no labs or commands. It builds on MITM from Lesson 3 and introduces why humans are both the first line of defence and a major target. Social engineering exploits trust and habit; awareness and healthy scepticism are your first defence before any technical control.',
       },
       {
-        heading: '1. Core Concepts: Why These Are Your First Line of Defense',
+        heading: '1. Why “First Line of Defence” Starts With People',
         content:
-          'Passwords, MFA, and encryption form the initial barriers against unauthorized access. They directly counter credential stuffing, brute-forcing, and traffic interception (e.g. MITM on unencrypted channels). Threat model: Attackers aim to guess or obtain credentials, bypass authentication, or read sensitive data in transit. Real-world impact: A large share of breaches (e.g. Verizon DBIR 2023) involve weak or stolen credentials. CIA triad tie-in: Passwords protect confidentiality (auth gate). MFA adds an extra factor and also supports integrity. Encryption strongly protects confidentiality (data in transit) and integrity, and supports availability. Together they cover the triad.',
+          'Passwords, MFA, and encryption are technical defences, but they only work if people use them correctly and do not give away credentials or bypass controls. Attackers often target people first: phishing, pretexting, baiting, and tailgating. A large share of breaches (e.g. Verizon DBIR) involve human error or social engineering. Your first line of defence is awareness: question unexpected requests, verify identities, and think before you click or share.',
       },
       {
-        heading: '2. Passwords: The Weakest Link (Detailed Mechanics)',
+        heading: '2. Social Engineering: What It Is and How It Works',
         content:
-          'What they are: Shared secrets (strings) verified via hashing—one-way functions like SHA-256 or bcrypt. The server stores the hash, not the plaintext. Why they fail: Dictionary attacks use common words and leaked lists (e.g. rockyou.txt with millions of passwords); "password123" cracks in seconds. Brute-force tries every combination; for short or simple passwords this is feasible with modern hardware. Rainbow tables are precomputed hash lookups; salting (a unique random value per user) mitigates them. On unencrypted channels, a MITM can capture plaintext passwords from HTTP login forms. Strength metrics: Entropy (bits of randomness) matters—weak passwords have low entropy; strong ones (e.g. 16+ character passphrases with mixed character types) have high entropy and take years to crack. Policies should require minimum length 12+, no reuse, and complexity (upper, lower, symbols, numbers). Hashing theory: The server stores Salt + Hash(Plaintext + Salt). To verify, it hashes the user input with the same salt and compares. Slow hashes (bcrypt, Argon2) are computationally expensive so brute-force is slowed down.',
+          'Social engineering is the art of manipulating people rather than breaking systems. Attackers exploit trust, urgency, and authority. Phishing: fake emails or messages that trick you into revealing credentials or clicking malicious links. Pretexting: creating a false scenario (e.g. “I’m from IT, I need your password”) to gain trust. Baiting: leaving infected USB drives or tempting offers to trigger curiosity. Tailgating: following someone through a secure door without credentials. The goal is often to obtain passwords, install malware, or gain physical or logical access. No technical control is foolproof if a user is tricked into bypassing it.',
       },
       {
-        heading: '3. MFA: Layered Authentication (Beyond Passwords)',
+        heading: '3. Passwords in the Human Context',
         content:
-          'Core principle: "Something you know" (password) plus "something you have" (token) or "something you are" (biometrics). The idea is that even if one factor is compromised, the attacker still needs the other. Factor types: Knowledge (password, PIN)—easy to use but vulnerable to phishing and MITM. Possession (TOTP apps like Google Authenticator, SMS, hardware keys like YubiKey)—time-based codes; SMS is weak to SIM swap. Inherence (fingerprint, Face ID)—convenient but can be spoofed. Location (geofencing) is sometimes used for context. TOTP mechanics: A shared secret is set up (e.g. via QR scan). The app and server both compute a code from that secret plus the current time in 30-second windows using HMAC-SHA1, producing a 6-digit code. Even if the password is stolen via MITM, the attacker needs your phone or the same secret. Attack resistance: Brute-force is irrelevant because codes expire. Phishing may steal a code but it is useless after 30 seconds. Studies (e.g. Microsoft) show MFA blocks the vast majority of account takeovers.',
+          'Passwords are a shared secret between you and the system. They fail when they are weak (dictionary attacks, brute-force), reused (one breach leaks many accounts), or captured (e.g. over unencrypted HTTP by a MITM). Users often choose weak or memorable passwords; attackers use leaked lists (e.g. rockyou.txt). Strong passwords (length, complexity, no reuse) and a password manager reduce risk. Hashing and salting on the server protect stored passwords; encryption in transit (HTTPS) protects them from eavesdropping. Your first line of defence includes choosing and protecting passwords so that technical controls (MFA, encryption) can do their job.',
       },
       {
-        heading: '4. Encryption: Protecting Data in Transit (Crypto Fundamentals)',
+        heading: '4. Defence in Depth: Awareness + Technical Controls',
         content:
-          'Why it is needed: The network is untrusted; a MITM can sniff plaintext. Encryption ensures confidentiality (only the endpoints can read the data) and integrity (tampering can be detected). Key principles: Symmetric encryption uses the same key to encrypt and decrypt (e.g. AES-256); it is fast for bulk data. Asymmetric encryption uses a public key to encrypt and a private key to decrypt (RSA, ECDH); it is used for secure key exchange. TLS/HTTPS handshake (simplified): (1) Client Hello with supported ciphers. (2) Server Hello and certificate for identity proof (CA-signed). (3) Key exchange to derive a session key, with Perfect Forward Secrecy via ephemeral Diffie-Hellman. (4) Application data encrypted with an AEAD cipher (e.g. AES-GCM). Unencrypted vs encrypted: On HTTP, the victim sends something like pass=secret in the clear; the MITM sees and can steal it. On HTTPS, the victim sends ciphertext; the MITM sees only gibberish and cannot use it. Common pitfalls: Weak ciphers (e.g. RC4, SSLv3) are broken or vulnerable (e.g. POODLE). Missing HSTS allows downgrade to HTTP. Self-signed certificates have no CA trust, and users often ignore warnings. VPN extension: Protocols like IPsec or WireGuard encrypt the entire IP stack, which is important on public Wi-Fi.',
-      },
-      {
-        heading: '5. Interdependencies and Attack Chains',
-        content:
-          'Password alone: If cracked, the account is owned. Password plus MFA: If the password is leaked, the attacker is still blocked without the second factor. All three (strong password, MFA, encryption): A MITM may sniff the channel but sees only ciphertext, and cannot log in without the second factor. Full chain failure: Weak password plus brute-force, no MFA, and no encryption leads to total compromise. Stats and evolution: A large portion of stolen credentials come from unencrypted or weakly protected channels. The trend is toward passwordless options (e.g. passkeys with WebAuthn and biometrics). Pentest mindset: Understand the theory, then in authorized tests identify weak spots—weak passwords, missing MFA, or unencrypted traffic—and report them. Recommend passphrase plus TOTP plus TLS 1.3.',
+          'Together, awareness and technical controls form defence in depth. Be sceptical of unsolicited requests for credentials, links, or downloads. Verify the identity of anyone asking for sensitive information (call back on a known number, use official channels). Technical controls—strong passwords, MFA, encryption—protect you when someone tries to steal or guess credentials or intercept traffic. In ethical pentesting you will later test for weak passwords, missing MFA, and unencrypted channels; this lesson sets the stage by emphasising that the human is the first line of defence.',
       },
       {
         heading: 'Key Takeaway for Lesson 4',
         content:
-          'Your first defense is passwords (strong, hashed with salt, slow hashes), MFA (second factor so stolen passwords are not enough), and encryption (HTTPS/TLS so a MITM sees ciphertext). Understand why each fails alone and how together they block credential theft and interception. In ethical pentesting you will test for weak password policy, missing MFA, and weak or missing encryption, and recommend improvements. Next: networking basics and hands-on tools.',
+          'Social engineering targets people to bypass technical controls. Your first line of defence is awareness: question unexpected requests, verify identities, and use strong passwords and safe habits. Technical defences (MFA, encryption) come next. Next: MFA and how a second factor blocks account takeover.',
+      },
+    ];
+  }
+
+  if (lesson.id === 'c-fab-5') {
+    return [
+      {
+        heading: 'Module 1: Foundations — MFA',
+        content:
+          'This lesson is pure theory—no labs or commands. Multi-factor authentication (MFA) adds a second (or more) factor so that a stolen or guessed password is not enough. It is one of the most effective defences against credential theft and brute-force.',
+      },
+      {
+        heading: '1. Core Principle: Something You Know + Something You Have or Are',
+        content:
+          'MFA requires two or more factors: typically “something you know” (password or PIN), plus “something you have” (phone, hardware key, app) or “something you are” (fingerprint, face). Even if an attacker gets your password (phishing, leak, MITM), they still need the second factor. That is why MFA blocks the vast majority of account takeovers in practice (e.g. Microsoft and other studies).',
+      },
+      {
+        heading: '2. Factor Types and Trade-offs',
+        content:
+          'Knowledge: password, PIN—easy to use but vulnerable to phishing and keyloggers. Possession: TOTP apps (Google Authenticator, Authy), SMS codes, hardware keys (YubiKey). TOTP is strong; SMS is weak (SIM swap, interception). Hardware keys resist phishing well. Inherence: fingerprint, Face ID—convenient but can be spoofed in some scenarios. Location (geofencing) is sometimes used as an additional signal. For most users, TOTP or a hardware key is the recommended second factor.',
+      },
+      {
+        heading: '3. TOTP Mechanics (Time-Based One-Time Password)',
+        content:
+          'A shared secret is set up between the service and your app (e.g. via QR code). The app and server both compute a 6-digit code from that secret and the current time, in 30-second windows, using HMAC-SHA1. The code changes every 30 seconds. Even if a phishing site steals your password and a one-time code, the code expires quickly and cannot be reused. Attackers cannot easily brute-force TOTP because of the time window and secret.',
+      },
+      {
+        heading: '4. Attack Resistance and Best Practices',
+        content:
+          'Brute-force on passwords is less effective when MFA is required—the attacker would need the second factor for each account. Phishing that steals a password still needs the second factor; real-time phishing that tries to capture a TOTP code is possible but harder. MFA should be enabled on all sensitive accounts (email, banking, work). In pentesting you will look for missing MFA and recommend it as a high-impact control.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 5',
+        content:
+          'MFA adds a second factor (something you have or are) so that a stolen password is not enough. TOTP and hardware keys are strong options; SMS is weaker. MFA blocks most account takeovers. Next: encryption and how it protects data in transit.',
+      },
+    ];
+  }
+
+  if (lesson.id === 'c-fab-6') {
+    return [
+      {
+        heading: 'Module 1: Foundations — Encryption',
+        content:
+          'This lesson is pure theory—no labs or commands. Encryption protects data so that only the intended recipient can read it. On the network, TLS/HTTPS ensures that a MITM sees ciphertext, not plaintext credentials or data.',
+      },
+      {
+        heading: '1. Why Encryption Is Needed',
+        content:
+          'The network is untrusted. A MITM on the path can sniff unencrypted traffic (e.g. HTTP). Encryption provides confidentiality (only endpoints can read the data) and integrity (tampering can be detected). Without encryption, passwords and sensitive data sent in the clear can be captured and abused.',
+      },
+      {
+        heading: '2. Symmetric vs Asymmetric Encryption',
+        content:
+          'Symmetric encryption uses one key to encrypt and decrypt (e.g. AES-256); it is fast for bulk data. Asymmetric encryption uses a public key to encrypt and a private key to decrypt (RSA, ECDH); it is used for key exchange and digital signatures. In TLS, the client and server use asymmetric crypto to agree on a symmetric session key, then use that key to encrypt application data.',
+      },
+      {
+        heading: '3. TLS/HTTPS Handshake (Simplified)',
+        content:
+          '(1) Client Hello with supported ciphers. (2) Server Hello and certificate so the server proves its identity (CA-signed). (3) Key exchange (e.g. ephemeral Diffie-Hellman) to derive a session key—Perfect Forward Secrecy means past sessions cannot be decrypted if the key is later compromised. (4) Application data encrypted with an AEAD cipher (e.g. AES-GCM). On HTTP the victim might send pass=secret in the clear; on HTTPS the same data is ciphertext and a MITM cannot use it.',
+      },
+      {
+        heading: '4. Common Pitfalls and Best Practices',
+        content:
+          'Weak or deprecated ciphers (e.g. RC4, SSLv3) are broken or vulnerable (e.g. POODLE). Missing HSTS can allow downgrade to HTTP. Self-signed certificates have no CA trust; users often click through warnings. Use TLS 1.2 or 1.3, strong ciphers, and HSTS. On public Wi-Fi, a VPN (e.g. IPsec, WireGuard) encrypts the whole stack.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 6',
+        content:
+          'Encryption protects data in transit so that a MITM sees ciphertext. TLS/HTTPS is the standard for web traffic; use it everywhere. Next: history of encryption and how we got to modern standards.',
+      },
+    ];
+  }
+
+  if (lesson.id === 'c-fab-7') {
+    return [
+      {
+        heading: 'Module 1: Foundations — History of Encryption',
+        content:
+          'This lesson is pure theory—no labs or commands. A short tour of how encryption evolved from ancient ciphers to modern TLS helps you understand why strong crypto and key management matter for defence.',
+      },
+      {
+        heading: '1. Ancient and Classical Ciphers',
+        content:
+          'Substitution ciphers (e.g. Caesar shift) replace one letter with another; they are easily broken by frequency analysis. Historical ciphers (e.g. Vigenère) improved with keys but still fell to cryptanalysis. The lesson: weak algorithms and short or predictable keys do not stand up to determined attackers. Modern encryption relies on mathematical problems that are computationally hard to reverse.',
+      },
+      {
+        heading: '2. Enigma and the Birth of Machine Cryptography',
+        content:
+          'The Enigma machine (used in WWII) encrypted messages with rotating rotors and a plugboard. Breaking it required understanding the machine, finding key settings, and using early computational and statistical techniques. The story illustrates that key management and operational security are as important as the algorithm—Enigma was broken in part because of key reuse and procedural flaws.',
+      },
+      {
+        heading: '3. DES, AES, and the Modern Era',
+        content:
+          'DES (Data Encryption Standard, 1970s) used a 56-bit key; it became vulnerable to brute-force as hardware improved. 3DES extended its life. AES (Advanced Encryption Standard, 2001) replaced it with 128-, 192-, or 256-bit keys and is the standard for symmetric encryption today. AES-256 is widely used for data at rest and in TLS. Strong, well-vetted algorithms and sufficient key length are the foundation of modern crypto.',
+      },
+      {
+        heading: '4. Asymmetric Crypto and TLS',
+        content:
+          'RSA and Diffie-Hellman (1970s) enabled asymmetric encryption: a public key can encrypt or verify, while a private key decrypts or signs. That made secure key exchange over an insecure channel possible. TLS (and its predecessor SSL) combined symmetric and asymmetric crypto: the handshake uses asymmetric crypto to agree on a symmetric key, then bulk data is encrypted with AES or similar. TLS 1.3 removes insecure options and mandates forward secrecy.',
+      },
+      {
+        heading: '5. Why History Matters for Defence',
+        content:
+          'Weak or deprecated algorithms (RC4, MD5, SSLv3) are still found in legacy systems and are targeted by attackers. Understanding the evolution of encryption reinforces why we use AES, TLS 1.3, and proper key management. In pentesting you will check for weak ciphers and missing encryption and recommend upgrades. The lab that follows (passwords, MFA, HTTP vs HTTPS) ties together first line of defence, MFA, and encryption in practice.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 7',
+        content:
+          'Encryption evolved from simple ciphers to machine crypto (Enigma) to DES and AES. Modern defence relies on strong algorithms (e.g. AES-256), TLS 1.2/1.3, and good key management. Next: networking basics and hands-on tools.',
       },
     ];
   }
 
   const module2to7Notes: Record<string, { heading: string; content: string }[]> = {
-    'c-fab-5': [
+    'c-fab-8': [
+      {
+        heading: 'Module 2: DDoS Attack — Threat Landscape',
+        content:
+          'Distributed Denial of Service (DDoS) attacks aim to make systems or networks unavailable by overwhelming them with traffic or resource exhaustion. This lesson covers how DDoS works, common vectors (volumetric, protocol, application-layer), and mitigation and defence strategies. Essential for understanding availability threats and resilience.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 8',
+        content:
+          'DDoS attacks threaten availability. Understand volumetric, protocol, and application-layer attacks and how to defend and mitigate. Next: Threat Landscape — Malware and Ransomware.',
+      },
+    ],
+    'c-fab-9': [
+      {
+        heading: 'Module 2: Threat Landscape — Malware and Ransomware',
+        content:
+          'Malware includes viruses, worms, trojans, and ransomware. Ransomware encrypts victim data and demands payment for decryption. This lesson covers malware types, how ransomware operates, defence, and recovery. Builds on threat awareness and safe practice.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 9',
+        content:
+          'Malware and ransomware are major threats. Know types, delivery mechanisms, and defensive controls. Next: Threat Landscape — Trojan Horse.',
+      },
+    ],
+    'c-fab-10': [
+      {
+        heading: 'Module 2: Threat Landscape — Trojan Horse',
+        content:
+          'Trojan horse attacks use malware disguised as legitimate software. This lesson covers how trojans are delivered, how to recognise them, and how to defend. Builds on malware and social engineering concepts.',
+      },
+      {
+        heading: 'Key Takeaway for Lesson 10',
+        content:
+          'Trojans rely on deception. Recognise delivery mechanisms and apply defence in depth. Next: Intro to Networks.',
+      },
+    ],
+    'c-fab-11': [
       {
         heading: 'Module 2: Intro to Networks — Comprehensive Theoretical Guide',
         content:
@@ -353,16 +499,16 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Reconnaissance often starts at the network layer: ping sweeps to find live hosts, then port scans (transport layer) to enumerate services. Positioning for MITM uses ARP or DNS spoofing (link and network layers). Exploitation then targets what is exposed: unencrypted protocols (HTTP, Telnet, FTP), weak authentication, or misconfigured services. Defenses are layered: VLANs segment broadcast domains, ACLs and firewalls filter traffic, encryption (TLS) protects data in transit. A significant portion of breaches involve the network perimeter or misconfiguration (e.g. DBIR). IPv6 is increasingly deployed and introduces new configuration and filtering challenges. As an authorized tester, you use this model to map the network, identify which layer each finding belongs to, and recommend controls (encryption, segmentation, hardening) accordingly.',
       },
       {
-        heading: 'Key Takeaway for Lesson 5',
+        heading: 'Key Takeaway for Lesson 11',
         content:
           'Networks connect devices and enable communication but create attack surfaces. The OSI and TCP/IP models organize functions into layers; each layer has typical protocols and attacks (application: XSS/phishing; transport: SYN flood/port scans; network: spoofing/routing; data link: ARP poisoning). IP addressing and subnetting define how traffic is routed and segmented; DHCP and DNS are critical and can be abused. Understanding topologies and devices (hub vs switch vs router, firewall, wireless) helps you see where confidentiality, integrity, and availability are at risk. Use this foundation for MITM, scanning, and ethical pentesting. Next: TCP/IP and OSI in more depth, with focus on where crypto (TLS) fits in the stack.',
       },
     ],
-    'c-fab-6': [
+    'c-fab-12': [
       {
         heading: 'Module 2: TCP/IP and OSI Model — Comprehensive Theoretical Guide',
         content:
-          'Module 2: Networking Basics. Pure theory (no labs or commands). For authorized cybersecurity pros: deep dive into layers for pentesting recon, MITM, and crypto analysis. Includes where TLS fits in the transport layer. Builds on Intro to Networks (Lesson 5).',
+          'Module 2: Networking Basics. Pure theory (no labs or commands). For authorized cybersecurity pros: deep dive into layers for pentesting recon, MITM, and crypto analysis. Includes where TLS fits in the transport layer. Builds on Intro to Networks (Lesson 11).',
       },
       {
         heading: '1. Why Models Matter: Standardizing Network Communication',
@@ -410,16 +556,16 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Layer targeting: recon and scanning often start at Layer 3 (ping sweeps) and Layer 4 (port scans with tools like Nmap); MITM tools may operate at Layer 2 (e.g. ARP spoofing). Crypto validation: in authorized tests, check that TLS is used (no HTTP for sensitive actions), that strong ciphers and TLS 1.2+ are enforced, and that certificate pinning or HSTS is used where appropriate. Anomalies: duplicate MAC addresses for the same IP can indicate ARP poisoning; unusual TTL values or routing asymmetry can suggest manipulation. Evolution: HTTP/3 uses QUIC (over UDP) with TLS integrated, offering encryption and faster setup. Pentest mindset: map the target\'s layers, identify which are weak (unencrypted, misconfigured, or missing controls), exploit only within scope, and recommend TLS 1.3 (or equivalent) everywhere for data in transit.',
       },
       {
-        heading: 'Key Takeaway for Lesson 6',
+        heading: 'Key Takeaway for Lesson 12',
         content:
           'OSI and TCP/IP provide layered models for network communication; each layer has distinct functions, protocols, and attack surfaces. Transport layer (Layer 4) delivers segments via TCP (reliable) or UDP (best-effort); TLS runs on top of TCP to encrypt application data, so confidentiality in transit depends on TLS (or IPsec at L3). Understanding encapsulation, TCP/UDP behavior, and the TLS handshake helps you interpret traffic, plan recon (e.g. port scans), and assess crypto. In pentesting, map layers, target weak ones ethically, and recommend TLS 1.3 (and HSTS) for all sensitive traffic. Next: ports, protocols, and services (HTTP vs HTTPS in practice).',
       },
     ],
-    'c-fab-7': [
+    'c-fab-13': [
       {
         heading: 'Module 2: Ports, Protocols, and Services — Comprehensive Theoretical Guide',
         content:
-          'Module 2: Networking Basics. Pure theory (no labs or commands). For authorized cybersecurity pros: understand ports and services for recon, enumeration, and exploit targeting. Builds on TCP/IP, OSI layers, and TLS from Lesson 6. Includes HTTP/HTTPS deep dive with conceptual encryption flow.',
+          'Module 2: Networking Basics. Pure theory (no labs or commands). For authorized cybersecurity pros: understand ports and services for recon, enumeration, and exploit targeting. Builds on TCP/IP, OSI layers, and TLS from Lesson 12. Includes HTTP/HTTPS deep dive with conceptual encryption flow.',
       },
       {
         heading: '1. Why Ports Matter: Demultiplexing Network Traffic',
@@ -447,12 +593,12 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Recon: port scan → identify open ports → version detection → match to known vulnerabilities (e.g. OpenSSH below a patched version → regreSSHion). Layered attacks: e.g. open 445 (SMB) → MS17-010 → compromise and lateral movement. HTTP/HTTPS chains: HTTP redirect or missing HSTS → phishing or downgrade; HTTPS with weak TLS → historical issues like BEAST (CBC) or cipher downgrade. Detection: unexpected open ports (e.g. 8080 proxy, 3389 RDP), or version mismatches (old server software). Evolution: HTTP/2 (multiplexing over one connection), HTTP/3 (QUIC over UDP with TLS built in). Pentest mindset: ports are doors. Map all listening ports, enumerate services and versions, match to CVEs and exploit only within authorized scope, then recommend hardening: firewall (close unnecessary ports), TLS 1.3 for all web and sensitive traffic, and WAF/application controls where appropriate.',
       },
       {
-        heading: 'Key Takeaway for Lesson 7',
+        heading: 'Key Takeaway for Lesson 13',
         content:
           'Ports (0–65535) demultiplex traffic to services on an IP host; well-known ports (e.g. 80, 443, 22) identify common protocols. Knowing common port–service bindings (FTP, SSH, HTTP, HTTPS, SMB, RDP, DNS, etc.) and their typical attacks supports recon and enumeration. TCP services are stateful and often reveal banners for version/CVE matching; UDP services are stateless and require different scan techniques. HTTP (80) is plaintext and high risk; HTTPS (443) encrypts with TLS so MITM sees ciphertext. In pentesting, map ports → services → versions → vulnerabilities, exploit ethically within scope, and recommend firewall rules, TLS 1.3, and application security. Next: hands-on Wireshark to spot unencrypted vs TLS traffic.',
       },
     ],
-    'c-fab-8': [
+    'c-fab-14': [
       {
         heading: 'Module 2: What Is Wireshark? — Core Concepts & Architecture',
         content:
@@ -479,12 +625,12 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Typical workflow: capture traffic (or load a PCAP), inspect service banners (e.g. SSH-2.0-OpenSSH_8.9) for CVE lookup, enumerate from DNS queries and HTTP parameters, and use extracted data (e.g. NTLMv2 hashes from SMB) for cracking or relay. Passive sniffing does not generate new traffic, so it is stealthy; active use might involve replaying or modifying PCAPs to test IDS. Detection evasion concepts: encrypting C2 over TLS on 443, fragmenting payloads, or normalizing TTL. Pitfalls: on switched networks you are limited to your own conversations unless you use ARP spoofing or similar; encrypted traffic still leaks metadata (sizes, timing). Use Wireshark only on networks you are authorized to monitor. Alternatives: tshark for the command line (e.g. tshark -r file.pcap -Y "http" -T fields -e http.request.uri); modern Wireshark supports HTTP/3 (QUIC). Pentest mindset: Wireshark gives you visibility into protocols—find plaintext leaks, weak TLS, or attack signatures, then chain findings ethically and recommend encryption and NDR where appropriate.',
       },
       {
-        heading: 'Key Takeaway for Lesson 8',
+        heading: 'Key Takeaway for Lesson 14',
         content:
           'Wireshark is a packet analyzer that captures, decodes, and displays traffic across all layers. Understand the capture → decode → display pipeline, promiscuous mode, dissectors, and PCAP format. Use display filters and Follow Stream to find HTTP credentials, TLS details, and attack patterns. Map what you see to the OSI layers (TCP handshakes, HTTP vs TLS, ARP/DNS). In pentesting, use it for passive recon and to verify encryption (plaintext vs ciphertext); only use it on authorized networks. Next: setting up your lab with Kali and VeraCrypt.',
       },
     ],
-    'c-fab-9': [
+    'c-fab-15': [
       {
         heading: 'Module 3: Setting Up Your Lab — Comprehensive Theory Guide',
         content:
@@ -511,12 +657,12 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Safe targets include Metasploitable, DVWA, and other intentionally vulnerable images, plus VMs you build yourself. Never scan or attack systems you do not own or have explicit permission to test. Document scope in writing (IP ranges, allowed tests). A repeatable, isolated lab plus encrypted storage is the foundation for professional practice; always scope tests to your lab only.',
       },
       {
-        heading: 'Key Takeaway for Lesson 9',
+        heading: 'Key Takeaway for Lesson 15',
         content:
           'Set up a Kali VM on an isolated network, add VeraCrypt for encrypted storage of lab data, and document your lab topology. Use only authorized targets. This environment supports all later lessons (Nmap, Burp, exploitation, crypto labs). Next: Nmap port scanning, including SSL/TLS services.',
       },
     ],
-    'c-fab-10': [
+    'c-fab-16': [
       {
         heading: 'Module 3: Nmap Port Scanning — Comprehensive Theory Guide',
         content:
@@ -558,12 +704,12 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Port scanning can be disruptive (e.g. triggering IDS/IPS or overwhelming fragile devices) and is legally sensitive. Only scan targets you own or for which you have explicit written authorization. Define scope in advance: IP ranges, allowed scan types, and time windows. Document every scan: command used, target, timestamp, and key findings (open ports, versions). This supports repeatability and report writing. Nmap is the foundation of service enumeration; combine it with Wireshark (passive or post-capture analysis) and Burp (web traffic) for a complete recon picture. Next lesson: Burp Suite for intercepting and modifying HTTP/HTTPS traffic, including installing the CA certificate to decrypt HTTPS.',
       },
       {
-        heading: 'Key Takeaway for Lesson 10',
+        heading: 'Key Takeaway for Lesson 16',
         content:
           'Nmap discovers hosts (ping sweep), open ports (SYN or connect scan), and service versions (version detection). Port states—open, closed, filtered, open|filtered—must be interpreted correctly for risk assessment. Use ssl-enum-ciphers (and related scripts) to assess TLS configuration on HTTPS and other SSL-wrapped services. Always scan only authorized targets and document results for reporting. Next: Burp Suite web proxy and HTTPS interception with certificate installation.',
       },
     ],
-    'c-fab-11': [
+    'c-fab2-1': [
       {
         heading: 'Module 3: Burp Suite Web Proxy — Comprehensive Theory Guide',
         content:
@@ -595,7 +741,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Burp Suite is a web proxy that sits between browser and server. To intercept HTTPS you must install Burp\'s CA certificate so the browser trusts Burp-issued certs; then you see decrypted requests and responses. Use Burp only on authorized targets. Next: Nikto and Dirb for vulnerability and directory discovery in web recon.',
       },
     ],
-    'c-fab-12': [
+    'c-fab2-2': [
       {
         heading: 'Module 3: Nikto & Dirb Web Recon — Comprehensive Theory Guide',
         content:
@@ -627,7 +773,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Nikto scans for known server and application vulnerabilities and misconfigurations using a built-in database; verify important findings manually. Dirb (or Dirbuster) discovers hidden directories and files via wordlist-based requests. Both are recon tools—use only on authorized targets. Integrate them into a workflow: Nmap → Burp → Nikto → Dirb, then document and prioritize for exploitation. Next: OWASP Top 10—injection attacks.',
       },
     ],
-    'c-fab-13': [
+    'c-fab2-3': [
       {
         heading: 'Module 4: OWASP Top 10 — Injection: Comprehensive Theory',
         content:
@@ -659,7 +805,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Injection occurs when untrusted input is interpreted as code by a database, shell, LDAP, or template engine. SQL injection is caused by concatenating input into query strings; parameterized queries prevent it by sending input as data. Unencrypted DB traffic allows network eavesdroppers to see queries and results, worsening impact; encrypt DB connections and fix injection. Defend with parameterized queries first, then input validation. Next: XSS and CSRF.',
       },
     ],
-    'c-fab-14': [
+    'c-fab2-4': [
       {
         heading: 'Module 4: OWASP — XSS & CSRF: Comprehensive Theory',
         content:
@@ -696,7 +842,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'XSS is injection of script into pages; reflected (in request/response), stored (persisted), or DOM-based (client-side). Defend with output encoding and CSP. CSRF tricks the browser into sending unintended state-changing requests using the user\'s cookies; defend with CSRF tokens and SameSite. Protect cookies with Secure, HttpOnly, and SameSite. TLS protects transport, not application logic. Next: misconfigurations and weak TLS.',
       },
     ],
-    'c-fab-15': [
+    'c-fab2-5': [
       {
         heading: 'Module 4: Misconfigurations — Comprehensive Theory (Focus on TLS)',
         content:
@@ -728,7 +874,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Weak TLS (old protocols, weak ciphers) is a common and high-impact misconfiguration. Use Nmap ssl-enum-ciphers and tools like testssl.sh to find and document weak crypto; harden by disabling SSLv3 and TLS 1.0/1.1 and restricting to strong ciphers (e.g. AES-GCM). Verify after changes. Next: buffer overflows.',
       },
     ],
-    'c-fab-16': [
+    'c-fab2-6': [
       {
         heading: 'Module 4: Buffer Overflows — Comprehensive Theory Guide',
         content:
@@ -755,11 +901,11 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Buffer overflows are memory corruption bugs: writing past a buffer overwrites adjacent memory, including the return address, and can lead to code execution. Defenses: ASLR (random addresses), DEP/NX (no execution from data), and safe coding (bounds checking, safe languages). Understanding them motivates secure development and runtime hardening. Next: firewalls and UFW/iptables.',
       },
     ],
-    'c-fab-17': [
+    'c-fab2-7': [
       { heading: 'Module 5: Firewalls & UFW/iptables', content: 'Firewalls filter traffic by rules. UFW (Linux): ufw allow 22/tcp, ufw allow 443/tcp, ufw enable. iptables basics: chains, allow/deny by port and IP. Rules for secure ports: allow only necessary services (e.g. SSH, HTTPS); block or restrict others. Windows Firewall: inbound/outbound rules. Configure on your lab to enforce least-open ports.' },
       { heading: 'Key Takeaway', content: 'Defense in depth: firewalls limit what can be reached. Default-deny and explicit allow lists for secure ports are best practice.' },
     ],
-    'c-fab-18': [
+    'c-fab2-8': [
       {
         heading: 'Module 5: Antivirus & EDR Basics — Comprehensive Theory Guide',
         content:
@@ -786,7 +932,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'AV uses signatures to detect known malware; EDR adds behavioral monitoring and response. Behavioral detection is essential for encrypted, polymorphic, or novel threats. Use the EICAR test file to verify AV is active; only test real malware in an authorized, isolated lab. Next: encryption essentials (AES, RSA, hashing, VeraCrypt).',
       },
     ],
-    'c-fab-19': [
+    'c-fab2-9': [
       {
         heading: 'Module 5: Encryption Essentials — Comprehensive Theory Guide',
         content:
@@ -818,7 +964,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Symmetric encryption (AES) uses one key for encrypt/decrypt; asymmetric (RSA) uses key pairs for confidentiality and signatures. Hashing (SHA-256) is one-way; for passwords use salt and slow functions (bcrypt, Argon2). Use strong keys and modern algorithms; practice with OpenSSL and VeraCrypt. Next: disk encryption and PKI (LUKS, BitLocker, HTTPS on Apache).',
       },
     ],
-    'c-fab-20': [
+    'c-fab2-10': [
       {
         heading: 'Module 5: Advanced Crypto & Disk Encryption — Comprehensive Theory',
         content:
@@ -850,7 +996,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'FDE (LUKS, BitLocker) protects data at rest; PKI and certificates establish server identity for HTTPS. Use self-signed certs only for testing; avoid weak keys, predictable IVs, and padding oracles. Practice HTTPS on Apache and verify in the browser. Next: pentesting methodology and cipher enumeration in recon.',
       },
     ],
-    'c-fab-21': [
+    'c-fab2-11': [
       {
         heading: 'Module 6: Pentesting Methodology — Comprehensive Theory Guide',
         content:
@@ -882,7 +1028,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Follow a methodology: recon → scanning (including cipher/TLS enum) → gain access → maintain access (if in scope) → post-exploit → report. Include crypto assessment in recon and document weak TLS in the report. Only test authorized targets. Next: Metasploit and SSL-related exploitation.',
       },
     ],
-    'c-fab-22': [
+    'c-fab2-12': [
       {
         heading: 'Module 6: Exploitation with Metasploit — Comprehensive Theory Guide',
         content:
@@ -914,7 +1060,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Metasploit provides exploit, payload, and post-exploitation modules for known vulnerabilities, including SSL/TLS-related issues. Match the target (version from Nmap) to the right module; set RHOSTS, payload, and callback options; run only in your lab. Understand reverse/bind shells and Meterpreter. Use findings to recommend patching and hardening. Next: maintaining access and pivoting.',
       },
     ],
-    'c-fab-23': [
+    'c-fab2-13': [
       {
         heading: 'Module 6: Maintaining Access & Pivoting — Comprehensive Theory Guide',
         content:
@@ -946,7 +1092,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'Encrypted C2 (HTTPS, SSH tunnels) is common in real attacks and in pentests; defenders see encrypted flows and use behavioral and flow analysis. Pivoting uses a compromised host to reach other systems; document and clean up. Next: incident response and forensics (Wireshark TLS decryption).',
       },
     ],
-    'c-fab-24': [
+    'c-fab2-14': [
       {
         heading: 'Module 7: Incident Response & Forensics — Comprehensive Theory Guide',
         content:
@@ -973,7 +1119,7 @@ export const buildLessonNotes = (lesson: Lesson): LessonNoteSection[] => {
           'IR follows detect, contain, eradicate, recover, and lessons learned. Forensics can include decrypting TLS in Wireshark when session keys are available (SSLKEYLOGFILE). Use this in a lab to analyze encrypted traffic; only decrypt when you have authority over the keys. Next: career paths and next steps.',
       },
     ],
-    'c-fab-25': [
+    'c-fab2-15': [
       {
         heading: 'Module 7: Career Paths & Next Steps — Comprehensive Theory Guide',
         content:
@@ -1174,12 +1320,12 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-4') {
+  if (lesson.id === 'c-fab-7') {
     return [
       {
         step: 'Lab objective',
         instruction:
-          'Your First Defense (Lesson 4): Passwords, MFA & Encryption. Authorized pentest only—test your own lab (Kali VM + local targets). You will crack weak hashes with John, brute-force a login with Hydra, and compare HTTP vs HTTPS with tcpdump/Wireshark. Builds on MITM; no testing of systems you do not own.',
+          'Your First Defense (Lesson 7): Passwords, MFA & Encryption. Authorized pentest only—test your own lab (Kali VM + local targets). You will crack weak hashes with John, brute-force a login with Hydra, and compare HTTP vs HTTPS with tcpdump/Wireshark. Builds on MITM; no testing of systems you do not own.',
         command: 'N/A',
         expected: 'You have run password-strength tests, a Hydra login test, and encryption checks; you can report findings and recommend MFA + HTTPS.',
       },
@@ -1221,7 +1367,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-8') {
+  if (lesson.id === 'c-fab-14') {
     return [
       {
         step: 'Lab objective',
@@ -1251,7 +1397,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-9') {
+  if (lesson.id === 'c-fab-15') {
     return [
       {
         step: 'Lab objective',
@@ -1281,7 +1427,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-11') {
+  if (lesson.id === 'c-fab2-1') {
     return [
       {
         step: 'Lab objective',
@@ -1311,7 +1457,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-19') {
+  if (lesson.id === 'c-fab2-9') {
     return [
       {
         step: 'Lab objective',
@@ -1334,14 +1480,14 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
       },
       {
         step: 'Step 3 - Hashing and optional VeraCrypt / weak keys',
-        instruction: 'Hash a file: sha256sum secret.txt (or openssl dgst -sha256 secret.txt). Note salting for passwords (e.g. bcrypt) as in Lesson 4. Optional: encrypt a USB with VeraCrypt; in a separate lab-only exercise, use a deliberately weak key to see how quickly it can be tested/cracked ethically—reinforce why strong keys matter.',
+        instruction: 'Hash a file: sha256sum secret.txt (or openssl dgst -sha256 secret.txt). Note salting for passwords (e.g. bcrypt) as in Lessons 4–7. Optional: encrypt a USB with VeraCrypt; in a separate lab-only exercise, use a deliberately weak key to see how quickly it can be tested/cracked ethically—reinforce why strong keys matter.',
         command: 'sha256sum secret.txt  # optional: VeraCrypt volume + weak-key test in lab only',
         expected: 'You can explain hashing and salting; optionally you have used VeraCrypt and seen why weak keys are risky.',
       },
     ];
   }
 
-  if (lesson.id === 'c-fab-20') {
+  if (lesson.id === 'c-fab2-10') {
     return [
       {
         step: 'Lab objective',
@@ -1371,7 +1517,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-21') {
+  if (lesson.id === 'c-fab2-11') {
     return [
       {
         step: 'Lab objective',
@@ -1401,7 +1547,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-22') {
+  if (lesson.id === 'c-fab2-12') {
     return [
       {
         step: 'Lab objective',
@@ -1431,7 +1577,7 @@ export const buildLessonLabInstructions = (lesson: Lesson): LessonLabInstruction
     ];
   }
 
-  if (lesson.id === 'c-fab-24') {
+  if (lesson.id === 'c-fab2-14') {
     return [
       {
         step: 'Lab objective',

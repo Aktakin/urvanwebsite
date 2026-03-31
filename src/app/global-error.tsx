@@ -1,16 +1,14 @@
 'use client';
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
+export default function GlobalError(props: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { reset } = props ?? {};
   return (
     <html lang="en">
       <head>
-        <title>Error - UrvanTech</title>
+        <title>Error - UrvanCyber</title>
       </head>
       <body
         style={{

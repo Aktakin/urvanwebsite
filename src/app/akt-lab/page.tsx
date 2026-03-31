@@ -421,9 +421,9 @@ export default function AktLabPage() {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-12">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-12 px-3 sm:px-0">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div className="urvan-card p-6">
           <p className="text-xs uppercase tracking-wide text-emerald-300 font-semibold">AKT Lab Platform</p>
           <h1 className="text-3xl font-display font-bold text-white mt-1 flex items-center gap-2">
             <Shield size={22} className="text-emerald-300" />
@@ -444,7 +444,7 @@ export default function AktLabPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
+        <div className="urvan-card space-y-6 p-6">
           {displayQuestions.map((q, index) => (
             <section key={q.id} className="space-y-3">
               <h2 className="text-base font-semibold text-white">
@@ -489,7 +489,7 @@ export default function AktLabPage() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="urvan-card flex flex-wrap items-center justify-between gap-3 p-5">
           <p className="text-sm text-gray-300 inline-flex items-center gap-2">
             <ClipboardCheck size={16} className="text-emerald-300" />
             {allAnswered ? 'Ready to submit.' : 'Answer all questions to submit.'}
@@ -508,7 +508,7 @@ export default function AktLabPage() {
         </div>
 
         {submitted && (
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="urvan-card p-6">
             <h3 className="text-xl font-semibold text-white">Result</h3>
             <p className="text-sm text-gray-300 mt-2">
               You scored <span className="text-emerald-300 font-semibold">{score}</span> / {total}.

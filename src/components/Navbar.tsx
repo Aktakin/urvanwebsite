@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, User, LogOut, BookOpen, Home, GraduationCap, Shield, MessageSquare, TerminalSquare, ChevronDown, Monitor, AppWindow } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useAdminStore } from '@/store/adminStore';
+import { useTheme } from '@/components/ThemeProvider';
 
 type NavLink = {
   href: string;
@@ -22,6 +23,7 @@ export const Navbar = () => {
   const pathname = usePathname();
   const { user, isAuthenticated, signOut } = useAuthStore();
   const { isAdmin, adminLogout } = useAdminStore();
+  const { theme } = useTheme();
   const forceSolidBackground = pathname?.includes('/lessons/');
 
   useEffect(() => {
@@ -52,16 +54,16 @@ export const Navbar = () => {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-xl pt-[env(safe-area-inset-top,0px)] ${
         isScrolled || forceSolidBackground
-          ? 'bg-black/80 backdrop-blur-xl border-b border-white/10'
-          : 'bg-transparent'
+          ? 'bg-black/80 border-b border-white/10'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+      <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full min-w-0">
+        <div className="flex items-center justify-between h-16 md:h-20 gap-2 min-w-0">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group min-w-0 shrink max-w-[calc(100vw-3.5rem)] sm:max-w-none">
             <motion.div
               className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-urvan-200 to-urvan-500 flex items-center justify-center"
               whileHover={{ scale: 1.05, rotate: 5 }}
@@ -70,8 +72,8 @@ export const Navbar = () => {
               <span className="font-display font-bold text-white text-lg">U</span>
               <div className="absolute inset-0 rounded-xl bg-urvan-200/50 blur-lg opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.div>
-            <span className="font-display font-bold text-xl text-white tracking-wider">
-              URVAN<span className="text-urvan-200">TECH</span>
+            <span className="font-display font-bold text-base sm:text-xl tracking-wider text-white truncate">
+              URVAN<span className="text-urvan-200">CYBER</span>
             </span>
           </Link>
 
@@ -119,7 +121,7 @@ export const Navbar = () => {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -4 }}
                           transition={{ duration: 0.15 }}
-                          className="absolute top-full left-0 mt-1 py-1 min-w-[180px] rounded-lg bg-black/95 backdrop-blur-xl border border-white/10 shadow-xl z-[100]"
+                          className="absolute top-full left-0 mt-1 py-1 min-w-[180px] rounded-lg backdrop-blur-xl shadow-xl z-[100] bg-black/95 border border-white/10"
                         >
                           {link.children!.map((child) => {
                             const ChildIcon = child.icon;
@@ -221,7 +223,7 @@ export const Navbar = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+            className={`md:hidden p-2 rounded-lg transition-colors ${theme === 'light' ? 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -235,9 +237,9 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black/95 backdrop-blur-xl border-b border-white/10"
+            className="md:hidden backdrop-blur-xl border-b bg-black/95 border-white/10 max-h-[min(85dvh,calc(100dvh-4rem-env(safe-area-inset-top,0px)))] overflow-y-auto overscroll-contain"
           >
-            <div className="px-4 py-4 space-y-2">
+            <div className="px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] space-y-2">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const hasChildren = link.children && link.children.length > 0;
@@ -283,7 +285,9 @@ export const Navbar = () => {
                     className={`flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-colors ${
                       isActive
                         ? 'text-urvan-200 bg-urvan-500/20'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                        : theme === 'light'
+                          ? 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                          : 'text-gray-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <Icon size={20} />
@@ -292,6 +296,16 @@ export const Navbar = () => {
                 );
               })}
               <div className="pt-4 border-t border-white/10 space-y-2">
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center space-x-3 px-4 py-3 rounded-lg bg-red-500/15 text-red-400 font-medium"
+                  >
+                    <Shield size={20} />
+                    <span>Admin</span>
+                  </Link>
+                )}
                 {isAuthenticated ? (
                   <>
                     <div className="flex items-center space-x-3 px-4 py-3">

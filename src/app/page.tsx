@@ -23,7 +23,7 @@ import dynamic from 'next/dynamic';
 // Lazy load CourseCard for better code splitting
 const CourseCard = dynamic(() => import('@/components/CourseCard').then(mod => ({ default: mod.CourseCard })), {
   loading: () => (
-    <div className="h-64 bg-white/5 rounded-2xl border border-white/10 animate-pulse" />
+    <div className="h-64 urvan-card animate-pulse" />
   ),
 });
 
@@ -61,29 +61,29 @@ export default function Home() {
   return (
     <div className="relative">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <section className="relative flex min-h-[calc(100svh-4rem-env(safe-area-inset-top,0px))] md:min-h-[calc(100svh-5rem-env(safe-area-inset-top,0px))] items-center justify-center overflow-hidden py-8 sm:py-12 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full min-w-0">
           <div className="text-center">
             {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center space-x-2 px-4 py-2 bg-urvan-500/20 border border-urvan-300/30 rounded-full mb-8"
+              transition={{ duration: 0.25 }}
+              className="inline-flex items-center space-x-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-urvan-500/20 border border-urvan-300/30 rounded-full mb-6 sm:mb-8 max-w-full"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-urvan-200 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-urvan-300"></span>
               </span>
-              <span className="text-urvan-200 text-sm font-medium">Now enrolling for 2025 cohorts</span>
+              <span className="text-urvan-200 text-xs sm:text-sm font-medium text-left">Now enrolling for 2026 cohorts</span>
             </motion.div>
 
             {/* Main Heading */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
+              transition={{ duration: 0.3, delay: 0.05 }}
+              className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 sm:mb-6 leading-[1.15] sm:leading-tight px-1"
             >
               Master<br />
               <span className="relative">
@@ -117,7 +117,7 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.3, delay: 0.08 }}
               className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10"
             >
               Master cybersecurity skills with hands-on labs, real-world scenarios, and industry-aligned curriculum. 
@@ -128,7 +128,7 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.3, delay: 0.12 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               <Link href="/signup">
@@ -157,19 +157,19 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="mt-16 max-w-3xl mx-auto"
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="mt-10 sm:mt-16 max-w-3xl mx-auto w-full min-w-0 px-0"
             >
-              <div className="bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
+              <div className="bg-black/60 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
                 {/* Terminal Header */}
-                <div className="flex items-center space-x-2 px-4 py-3 bg-white/5 border-b border-white/10">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
-                  <span className="ml-4 text-gray-400 text-sm font-mono">urvan@tech:~</span>
+                <div className="flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-white/5 border-b border-white/10 min-w-0">
+                  <div className="w-3 h-3 rounded-full bg-red-500 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-green-500 shrink-0" />
+                  <span className="ml-1 sm:ml-4 text-gray-400 text-xs sm:text-sm font-mono truncate">urvan@tech:~</span>
                 </div>
                 {/* Terminal Content */}
-                <div className="p-6 font-mono text-sm">
+                <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto">
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -243,7 +243,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6"
           >
             {stats.map((stat, index) => {
               const Icon = stat.icon;
@@ -254,11 +254,11 @@ export default function Home() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10"
+                  className="urvan-card p-4 sm:p-6 text-center"
                 >
-                  <Icon className="w-8 h-8 text-urvan-300 mx-auto mb-3" />
-                  <div className="font-display text-3xl font-bold text-white mb-1">{stat.value}</div>
-                  <div className="text-gray-400 text-sm">{stat.label}</div>
+                  <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-urvan-500 mx-auto mb-2 sm:mb-3" />
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-white mb-1">{stat.value}</div>
+                  <div className="text-gray-400 text-xs sm:text-sm leading-snug">{stat.label}</div>
                 </motion.div>
               );
             })}
@@ -286,7 +286,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {courses.slice(0, 6).map((course, index) => (
-              <Suspense key={course.id} fallback={<div className="h-64 bg-white/5 rounded-2xl border border-white/10 animate-pulse" />}>
+              <Suspense key={course.id} fallback={<div className="h-64 urvan-card animate-pulse" />}>
                 <CourseCard course={course} index={index} moduleId="cybersecurity" showSkills={false} />
               </Suspense>
             ))}
@@ -339,12 +339,12 @@ export default function Home() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group flex items-start space-x-4 p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-urvan-300/30 transition-colors"
+                  className="group urvan-card urvan-card--interactive flex items-start gap-4 p-4 sm:p-6 min-w-0"
                 >
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-urvan-400 to-urvan-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <h3 className="font-display font-semibold text-white text-lg mb-2">{feature.title}</h3>
                     <p className="text-gray-400">{feature.description}</p>
                   </div>
@@ -385,7 +385,7 @@ export default function Home() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-white text-urvan-600 font-bold rounded-xl hover:bg-gray-100 transition-colors shadow-xl"
+                    className="px-8 py-4 bg-urvan-500 text-white font-bold rounded-xl hover:bg-urvan-600 transition-colors shadow-xl"
                   >
                     Create Free Account
                   </motion.button>

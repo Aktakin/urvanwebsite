@@ -21,7 +21,7 @@ export default function LessonNotesPage({ params }: PageProps) {
   const sections = buildLessonNotes(lesson);
 
   return (
-    <div className="min-h-screen bg-white text-black pt-20 pb-12">
+    <div className="min-h-screen bg-white text-black pt-4 sm:pt-6 pb-12">
       <div className="max-w-4xl mx-auto px-6 pt-[60px] space-y-6">
         <div className="border-b border-black/10 pb-4">
           <p className="text-xs uppercase tracking-wide text-gray-600">Lesson Notes</p>
@@ -46,6 +46,15 @@ export default function LessonNotesPage({ params }: PageProps) {
             <p className="text-base leading-7 text-gray-900">{section.content}</p>
           </section>
         ))}
+
+        <div className="border-t border-black/10 pt-6 mt-8">
+          <Link
+            href={`/modules/${params.moduleId}/courses/${params.courseId}/lessons/${params.lessonId}/test`}
+            className="inline-flex items-center px-5 py-3 rounded-lg bg-purple-600 text-white font-medium hover:bg-purple-700 transition-colors"
+          >
+            Take Lesson Test
+          </Link>
+        </div>
       </div>
     </div>
   );

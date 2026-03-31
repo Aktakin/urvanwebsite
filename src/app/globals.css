@@ -13,6 +13,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* GPU acceleration for animations */
@@ -46,13 +47,23 @@ html {
 
 body {
   font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
   background: linear-gradient(135deg, #020817 0%, #0a1628 50%, #0f172a 100%);
   color: #e2e8f0;
-  min-height: 100vh;
-  overflow-x: hidden;
 }
 
-/* Scrollbar Styling */
+/* Faster taps on touch devices; avoid accidental double-tap zoom on controls */
+@layer base {
+  button,
+  [role='button'],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -98,7 +109,6 @@ body {
   .bg-glass {
     @apply bg-white/5 backdrop-blur-xl border border-white/10;
   }
-  
   .bg-glass-dark {
     @apply bg-black/30 backdrop-blur-xl border border-white/5;
   }
@@ -164,6 +174,30 @@ body {
   animation-delay: -4s;
 }
 
+/* Sophisticated glass cards (use with padding utilities, e.g. urvan-card p-6) */
+@layer components {
+  .urvan-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-md;
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.65);
+  }
+  .urvan-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 z-[1] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-60;
+  }
+  .urvan-card--interactive {
+    @apply transition-[border-color,box-shadow,transform] duration-300;
+  }
+  .urvan-card--interactive:hover {
+    @apply border-urvan-300/20;
+    box-shadow: 0 28px 56px -24px rgba(51, 204, 255, 0.12);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .urvan-card--interactive:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
 /* Card Hover Effects */
 .card-hover {
   @apply transition-all duration-300 ease-out;
@@ -217,7 +251,7 @@ body {
 
 /* Input Styles */
 .input-field {
-  @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-urvan-300 focus:ring-2 focus:ring-urvan-300/20 transition-all duration-300;
+  @apply w-full pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-urvan-300 focus:ring-2 focus:ring-urvan-300/20 transition-all duration-300;
 }
 
 /* Animated Border */

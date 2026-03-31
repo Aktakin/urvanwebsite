@@ -23,7 +23,7 @@ export default function LessonTestPage({ params }: PageProps) {
   const testHref = `/akt-lab?courseId=${encodeURIComponent(params.courseId)}&lessonId=${encodeURIComponent(params.lessonId)}`;
 
   return (
-    <div className="min-h-screen bg-white text-black pt-20 pb-12">
+    <div className="min-h-screen bg-white text-black pt-4 sm:pt-6 pb-12">
       <div className="max-w-3xl mx-auto px-6 pt-[30px] space-y-6">
         <div className="border-b border-black/10 pb-4">
           <p className="text-xs uppercase tracking-wide text-gray-600">Lesson Test</p>

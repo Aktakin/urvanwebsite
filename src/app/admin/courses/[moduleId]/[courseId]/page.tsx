@@ -67,7 +67,7 @@ export default function AdminCourseDetailPage() {
 
   if (!result) {
     return (
-      <div className="min-h-screen pt-24 flex items-center justify-center">
+      <div className="min-h-screen pt-4 sm:pt-6 flex items-center justify-center px-4">
         <div className="text-center">
           <h1 className="font-display text-2xl font-bold text-white mb-4">Course Not Found</h1>
           <Link href={`/admin/courses/${moduleId}`} className="text-urvan-200 hover:text-urvan-100">
@@ -137,7 +137,7 @@ export default function AdminCourseDetailPage() {
   ).length;
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-16 px-3 sm:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -213,9 +213,9 @@ export default function AdminCourseDetailPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + index * 0.05 }}
-                className={`p-4 bg-white/5 backdrop-blur-sm rounded-xl border ${
-                  hasVideo ? 'border-green-500/30' : 'border-white/10'
-                } hover:bg-white/10 transition-all`}
+                className={`urvan-card rounded-xl p-4 transition-colors hover:bg-white/[0.04] ${
+                  hasVideo ? 'border-green-500/30' : ''
+                }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4 flex-1 min-w-0">

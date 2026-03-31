@@ -24,7 +24,7 @@ import dynamic from 'next/dynamic';
 // Lazy load CourseCard
 const CourseCard = dynamic(() => import('@/components/CourseCard').then(mod => ({ default: mod.CourseCard })), {
   loading: () => (
-    <div className="h-48 bg-white/5 rounded-xl border border-white/10 animate-pulse" />
+    <div className="h-48 urvan-card animate-pulse" />
   ),
 });
 
@@ -74,10 +74,9 @@ export default function ModulePage() {
   const params = useParams();
   const moduleId = params.moduleId as string;
   const module = getModuleById(moduleId);
-
   if (!module) {
     return (
-      <div className="min-h-screen pt-24 flex items-center justify-center">
+      <div className="min-h-screen pt-4 sm:pt-6 flex items-center justify-center px-4">
         <div className="text-center">
           <h1 className="font-display text-2xl font-bold text-white mb-4">Module Not Found</h1>
           <Link href="/modules" className="text-urvan-200 hover:text-urvan-100">
@@ -98,8 +97,8 @@ export default function ModulePage() {
   }, 0);
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen min-h-[100dvh] pb-12 sm:pb-16 pt-4 sm:pt-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full min-w-0">
         {/* Back Button */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -160,15 +159,15 @@ export default function ModulePage() {
                 transition={{ delay: 0.3 }}
                 className="flex flex-wrap gap-4"
               >
-                <div className="flex items-center space-x-2 text-gray-300">
+                <div className={`flex items-center space-x-2 text-gray-300`}>
                   <BookOpen size={18} className={colors.text} />
                   <span>{module.courses.length} Courses</span>
                 </div>
-                <div className="flex items-center space-x-2 text-gray-300">
+                <div className={`flex items-center space-x-2 text-gray-300`}>
                   <Clock size={18} className={colors.text} />
                   <span>{totalDuration} Weeks Total</span>
                 </div>
-                <div className="flex items-center space-x-2 text-gray-300">
+                <div className={`flex items-center space-x-2 text-gray-300`}>
                   <Users size={18} className={colors.text} />
                   <span>{module.totalStudents.toLocaleString()} Students</span>
                 </div>
@@ -210,7 +209,7 @@ export default function ModulePage() {
                   </div>
                   
                   <div className={`${index % 2 === 0 ? 'lg:mr-8' : 'lg:ml-8'}`}>
-                    <Suspense fallback={<div className="h-48 bg-white/5 rounded-xl border border-white/10 animate-pulse" />}>
+                    <Suspense fallback={<div className="h-48 urvan-card animate-pulse" />}>
                       <CourseCard course={course} index={index} moduleId={moduleId} />
                     </Suspense>
                   </div>
@@ -225,7 +224,7 @@ export default function ModulePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10"
+          className="urvan-card p-8"
         >
           <h2 className="font-display text-2xl font-bold text-white mb-6">What You&apos;ll Learn</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">

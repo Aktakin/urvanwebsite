@@ -1,8 +1,8 @@
-# UrvanTech - Online Tech School
+# UrvanCyber - Online Tech School
 
 A modern, animated online tech school platform built with Next.js 14, TypeScript, and Tailwind CSS. Features include user authentication, course modules, video upload placeholders, and beautiful animated UI.
 
-![UrvanTech Preview](./preview.png)
+![UrvanCyber Preview](./preview.png)
 
 ## Features
 

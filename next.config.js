@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Reduces Windows EPERM issues on `.next/trace` when dev/build overlap (OneDrive, antivirus).
+  // Safe unless you rely on `output: 'standalone'` file tracing for deploy artifacts.
+  outputFileTracing: false,
   images: {
     domains: ['localhost'],
   },

@@ -41,7 +41,7 @@ export default function AdminCoursesPage() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-16 px-3 sm:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -71,7 +71,7 @@ export default function AdminCoursesPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: moduleIndex * 0.1 }}
-                className={`p-6 bg-white/5 backdrop-blur-sm rounded-2xl border ${colors.border}`}
+                className={`urvan-card p-6 ${colors.border}`}
               >
                 {/* Module Header */}
                 <div className="flex items-center justify-between mb-6">
@@ -109,7 +109,7 @@ export default function AdminCoursesPage() {
                         transition={{ delay: moduleIndex * 0.1 + courseIndex * 0.05 }}
                       >
                         <Link href={`/admin/courses/${module.id}/${course.id}`}>
-                          <div className="group p-4 bg-black/30 rounded-xl border border-white/10 hover:border-white/20 transition-all cursor-pointer">
+                          <div className="group urvan-card urvan-card--interactive cursor-pointer p-4">
                             <div className="flex items-start justify-between mb-3">
                               <div className="flex-1 min-w-0">
                                 <h3 className="font-semibold text-white group-hover:text-urvan-200 transition-colors truncate">

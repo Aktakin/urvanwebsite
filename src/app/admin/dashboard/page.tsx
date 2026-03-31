@@ -52,7 +52,7 @@ export default function AdminDashboard() {
   const totalStudents = modules.reduce((acc, m) => acc + m.totalStudents, 0);
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-16 px-3 sm:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -85,7 +85,7 @@ export default function AdminDashboard() {
           transition={{ delay: 0.1 }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
         >
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-urvan-500/20 flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-urvan-300" />
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Total Courses</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
                 <PlayCircle className="w-5 h-5 text-purple-400" />
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Total Lessons</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
                 <Video className="w-5 h-5 text-green-400" />
@@ -115,7 +115,7 @@ export default function AdminDashboard() {
             <p className="text-gray-500 text-sm">Videos Uploaded</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
                 <Users className="w-5 h-5 text-orange-400" />
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
                   transition={{ delay: 0.4 + index * 0.1 }}
                 >
                   <Link href={`/admin/courses?module=${module.id}`}>
-                    <div className="group p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:border-urvan-300/30 transition-all cursor-pointer">
+                    <div className="group urvan-card urvan-card--interactive cursor-pointer p-5">
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
                           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-urvan-400 to-urvan-600 flex items-center justify-center">

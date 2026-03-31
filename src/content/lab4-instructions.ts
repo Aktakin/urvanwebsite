@@ -1,6 +1,6 @@
 /**
  * Lab 4 (Observing HTTP vs HTTPS Using Wireshark — Safe & Legal) instructions.
- * Shown on the Lab Instructions page and Practice page for Lesson 4 (c-fab-4).
+ * Shown on the Lab Instructions page and Practice page for Lesson 7 (c-fab-7).
  */
 export type Lab4Section = { heading: string; content: string; isCode?: boolean };
 

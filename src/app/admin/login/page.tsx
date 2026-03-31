@@ -33,7 +33,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div className="min-h-screen flex items-center justify-center px-4 pt-4 sm:pt-6 pb-8">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -51,11 +51,11 @@ export default function AdminLogin() {
             <Shield className="w-10 h-10 text-white" />
           </motion.div>
           <h1 className="font-display text-2xl font-bold text-white mb-2">Admin Portal</h1>
-          <p className="text-gray-400">UrvanTech Course Management</p>
+          <p className="text-gray-400">UrvanCyber Course Management</p>
         </div>
 
         {/* Card */}
-        <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8">
+        <div className="urvan-card p-8">
           {/* Warning Banner */}
           <div className="mb-6 p-4 bg-orange-500/10 border border-orange-500/30 rounded-lg">
             <p className="text-orange-400 text-sm text-center">
@@ -86,7 +86,7 @@ export default function AdminLogin() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="input-field pl-[4.5rem]"
-                  placeholder="admin@urvantech.com"
+                  placeholder="admin@urvancyber.com"
                 />
               </div>
             </div>
@@ -151,7 +151,7 @@ export default function AdminLogin() {
           className="mt-6 p-4 bg-urvan-600/20 rounded-xl border border-urvan-300/20"
         >
           <p className="text-urvan-200 text-sm text-center font-mono">
-            Default: admin@urvantech.com / admin123
+            Default: admin@urvancyber.com / admin123
           </p>
         </motion.div>
       </motion.div>

@@ -25,8 +25,11 @@ export default function LessonPracticePage({ params }: PageProps) {
   const isCfabLessonOne = params.courseId === 'c-fab' && params.lessonId === 'c-fab-1';
   const isCfabLessonTwo = params.courseId === 'c-fab' && params.lessonId === 'c-fab-2';
   const isCfabLessonThree = params.courseId === 'c-fab' && params.lessonId === 'c-fab-3';
-  const isCfabLessonFour = params.courseId === 'c-fab' && params.lessonId === 'c-fab-4';
-  const useAktVm = isCfabLessonOne || isCfabLessonTwo || isCfabLessonThree || isCfabLessonFour;
+  const isCfabLessonFourToSeven =
+    params.courseId === 'c-fab' &&
+    (params.lessonId === 'c-fab-4' || params.lessonId === 'c-fab-5' || params.lessonId === 'c-fab-6' || params.lessonId === 'c-fab-7');
+  const isCfabLessonSeven = params.courseId === 'c-fab' && params.lessonId === 'c-fab-7';
+  const useAktVm = isCfabLessonOne || isCfabLessonTwo || isCfabLessonThree || isCfabLessonFourToSeven;
   const practiceHref = useAktVm
     ? `/akt-vm?courseId=${encodeURIComponent(params.courseId)}&lessonId=${encodeURIComponent(params.lessonId)}`
     : `/linux-lab?courseId=${encodeURIComponent(params.courseId)}&lessonId=${encodeURIComponent(params.lessonId)}`;
@@ -36,7 +39,7 @@ export default function LessonPracticePage({ params }: PageProps) {
     : 'Tip: Keep this page open in one tab and the Virtual Machine in another tab for easier step-by-step practice.';
 
   return (
-    <div className="min-h-screen bg-white text-black pt-20 pb-12">
+    <div className="min-h-screen bg-white text-black pt-4 sm:pt-6 pb-12">
       <div className="max-w-3xl mx-auto px-6 pt-[30px] space-y-6">
         <div className="border-b border-black/10 pb-4">
           <p className="text-xs uppercase tracking-wide text-gray-600">
@@ -118,7 +121,7 @@ export default function LessonPracticePage({ params }: PageProps) {
           </div>
         )}
 
-        {isCfabLessonFour && (
+        {isCfabLessonSeven && (
           <div className="space-y-6">
             <p className="text-sm text-gray-600">
               Local lab only. Use your own machine, localhost, and fake credentials. Do not capture traffic you do not own or have permission to capture.
@@ -157,7 +160,13 @@ export default function LessonPracticePage({ params }: PageProps) {
           </div>
         )}
 
-        <div className="space-y-3">
+        <div className="text-sm">
+          <Link href={`/modules/${params.moduleId}/courses/${params.courseId}`} className="text-blue-700 underline">
+            Back to Course
+          </Link>
+        </div>
+
+        <div className="border-t border-black/10 pt-6 mt-8 space-y-3">
           <Link
             href={practiceHref}
             className="inline-flex items-center px-5 py-3 rounded-lg bg-black text-white font-medium hover:bg-gray-800 transition-colors"
@@ -167,12 +176,6 @@ export default function LessonPracticePage({ params }: PageProps) {
           <p className="text-sm text-gray-700">
             {tipText}
           </p>
-        </div>
-
-        <div className="text-sm">
-          <Link href={`/modules/${params.moduleId}/courses/${params.courseId}`} className="text-blue-700 underline">
-            Back to Course
-          </Link>
         </div>
       </div>
     </div>

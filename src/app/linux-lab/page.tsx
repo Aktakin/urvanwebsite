@@ -33,12 +33,12 @@ export default function LinuxLabPage() {
   }, []);
 
   return (
-    <div className="min-h-screen pt-24 pb-12">
+    <div className="min-h-screen pt-4 sm:pt-6 pb-12 px-3 sm:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-5"
+          className="urvan-card p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -88,7 +88,7 @@ export default function LinuxLabPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="rounded-2xl border border-white/10 bg-black/30 overflow-hidden"
+          className="urvan-card overflow-hidden bg-gradient-to-b from-black/45 to-black/25"
         >
           <iframe title="linux-lab-desktop" src={labUrl} className="w-full h-[78vh] min-h-[620px] bg-black" />
         </motion.div>

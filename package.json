@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "clean": "node -e \"require('fs').rmSync('.next', { recursive: true, force: true })\"",
-    "clean:win": "node -e \"const fs=require('fs');if(fs.existsSync('.next')) fs.rmSync('.next',{recursive:true,force:true});\"",
+    "clean": "node scripts/clean-next.cjs",
+    "clean:win": "node scripts/clean-next.cjs",
     "fresh": "npm run clean && npm run dev",
     "build": "next build",
     "start": "next start",

@@ -24,17 +24,17 @@ export default function LessonLabInstructionsPage({ params }: PageProps) {
 
   const instructions = buildLessonLabInstructions(lesson);
   const isLesson3FullDoc = params.courseId === 'c-fab' && params.lessonId === 'c-fab-3';
-  const isLesson4FullDoc = params.courseId === 'c-fab' && params.lessonId === 'c-fab-4';
+  const isLesson7FullDoc = params.courseId === 'c-fab' && params.lessonId === 'c-fab-7';
 
   const labSubtitle =
     isLesson3FullDoc
       ? 'Passive observation lab. Use only your own computer and your own or authorized network. Do not capture traffic you do not have permission to capture.'
-      : isLesson4FullDoc
+      : isLesson7FullDoc
         ? 'Local lab only. Use your own machine, localhost, and fake credentials. Do not capture traffic you do not own or have permission to capture.'
         : 'Follow these written lab steps in order. Run one command at a time and verify output before moving on.';
 
   return (
-    <div className="min-h-screen bg-white text-black pt-20 pb-12">
+    <div className="min-h-screen bg-white text-black pt-4 sm:pt-6 pb-12">
       <div className="max-w-4xl mx-auto px-6 pt-[60px] space-y-6">
         <div className="border-b border-black/10 pb-4">
           <p className="text-xs uppercase tracking-wide text-gray-600">Lab Instructions</p>
@@ -46,21 +46,6 @@ export default function LessonLabInstructionsPage({ params }: PageProps) {
             <Link href={`/modules/${params.moduleId}/courses/${params.courseId}`} className="text-blue-700 underline">
               Back to Course
             </Link>
-            {(params.courseId === 'c-fab' && (params.lessonId === 'c-fab-1' || params.lessonId === 'c-fab-2' || params.lessonId === 'c-fab-3' || params.lessonId === 'c-fab-4')) ? (
-              <Link
-                href={`/akt-vm?courseId=${encodeURIComponent(params.courseId)}&lessonId=${encodeURIComponent(params.lessonId)}`}
-                className="inline-flex items-center px-4 py-2 rounded-lg bg-black text-white font-medium hover:bg-gray-800 transition-colors"
-              >
-                Open AKT VM
-              </Link>
-            ) : (
-              <Link
-                href={`/modules/${params.moduleId}/courses/${params.courseId}/lessons/${params.lessonId}/practice`}
-                className="text-blue-700 underline"
-              >
-                Open Lab Video
-              </Link>
-            )}
           </div>
         </div>
 
@@ -101,7 +86,7 @@ export default function LessonLabInstructionsPage({ params }: PageProps) {
               )
             )}
           </div>
-        ) : isLesson4FullDoc ? (
+        ) : isLesson7FullDoc ? (
           <div className="space-y-8">
             {LAB4_SECTIONS.map((section) => (
               <section key={section.heading} className="space-y-2">
@@ -154,6 +139,24 @@ export default function LessonLabInstructionsPage({ params }: PageProps) {
             ))}
           </div>
         )}
+
+        <div className="border-t border-black/10 pt-6 mt-8">
+          {(params.courseId === 'c-fab' && (params.lessonId === 'c-fab-1' || params.lessonId === 'c-fab-2' || params.lessonId === 'c-fab-3' || params.lessonId === 'c-fab-4' || params.lessonId === 'c-fab-5' || params.lessonId === 'c-fab-6' || params.lessonId === 'c-fab-7')) ? (
+            <Link
+              href={`/akt-vm?courseId=${encodeURIComponent(params.courseId)}&lessonId=${encodeURIComponent(params.lessonId)}`}
+              className="inline-flex items-center px-5 py-3 rounded-lg bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+            >
+              Open AKT VM
+            </Link>
+          ) : (
+            <Link
+              href={`/modules/${params.moduleId}/courses/${params.courseId}/lessons/${params.lessonId}/practice`}
+              className="inline-flex items-center px-5 py-3 rounded-lg bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+            >
+              Open Lab Video
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -54,8 +54,8 @@ export default function Dashboard() {
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen min-h-[100dvh] pb-12 sm:pb-16 pt-4 sm:pt-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full min-w-0">
         {/* Welcome Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -73,9 +73,9 @@ export default function Dashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12"
         >
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-4 sm:p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-urvan-500/20 flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-urvan-300" />
@@ -86,7 +86,7 @@ export default function Dashboard() {
             <p className="text-gray-500 text-sm">Courses</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-4 sm:p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
                 <Trophy className="w-5 h-5 text-green-400" />
@@ -97,7 +97,7 @@ export default function Dashboard() {
             <p className="text-gray-500 text-sm">Lessons</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-4 sm:p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
                 <Flame className="w-5 h-5 text-orange-400" />
@@ -108,7 +108,7 @@ export default function Dashboard() {
             <p className="text-gray-500 text-sm">Days</p>
           </div>
 
-          <div className="p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+          <div className="urvan-card p-4 sm:p-5">
             <div className="flex items-center space-x-3 mb-3">
               <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
                 <Target className="w-5 h-5 text-purple-400" />
@@ -157,7 +157,7 @@ export default function Dashboard() {
                       transition={{ delay: 0.3 + index * 0.1 }}
                     >
                       <Link href={`/modules/${item.module.id}/courses/${item.course.id}`}>
-                        <div className="group p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:border-urvan-300/30 transition-all">
+                        <div className="group urvan-card urvan-card--interactive p-5">
                           <div className="flex items-start justify-between mb-4">
                             <div>
                               <span className="text-urvan-200 text-xs font-medium">{item.module.title}</span>
@@ -195,7 +195,7 @@ export default function Dashboard() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center p-12 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
+                <div className="urvan-card p-12 text-center">
                   <BookOpen className="w-12 h-12 text-gray-500 mx-auto mb-4" />
                   <h3 className="font-display font-semibold text-white mb-2">No courses enrolled yet</h3>
                   <p className="text-gray-400 mb-6">Start your learning journey by enrolling in a course.</p>
@@ -228,7 +228,7 @@ export default function Dashboard() {
                     transition={{ delay: 0.5 + index * 0.1 }}
                   >
                     <Link href={`/modules/${course.moduleId}/courses/${course.id}`}>
-                      <div className="group p-5 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:border-urvan-300/30 transition-all h-full">
+                      <div className="group urvan-card urvan-card--interactive h-full p-5">
                         <span className="text-xs font-medium text-gray-400">{course.moduleTitle}</span>
                         <h3 className="font-display font-semibold text-white mb-2 group-hover:text-urvan-200 transition-colors">
                           {course.title}
@@ -256,7 +256,7 @@ export default function Dashboard() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+              className="urvan-card p-6"
             >
               <h3 className="font-display font-semibold text-white mb-4">Quick Actions</h3>
               <div className="space-y-3">
@@ -288,7 +288,7 @@ export default function Dashboard() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 }}
-              className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
+              className="urvan-card p-6"
             >
               <div className="flex items-center space-x-2 mb-4">
                 <Calendar className="w-5 h-5 text-urvan-300" />

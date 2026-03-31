@@ -33,7 +33,7 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-20">
+    <div className="min-h-screen min-h-[100dvh] flex items-center justify-center px-4 py-8 sm:py-12 pt-4 sm:pt-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -47,13 +47,13 @@ export default function SignIn() {
               <span className="font-display font-bold text-white text-xl">U</span>
             </div>
             <span className="font-display font-bold text-2xl text-white tracking-wider">
-              URVAN<span className="text-urvan-200">TECH</span>
+              URVAN<span className="text-urvan-200">CYBER</span>
             </span>
           </Link>
         </div>
 
         {/* Card */}
-        <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8">
+        <div className="urvan-card p-5 sm:p-8">
           <div className="text-center mb-8">
             <h1 className="font-display text-2xl font-bold text-white mb-2">Welcome Back</h1>
             <p className="text-gray-400">Sign in to continue your learning journey</p>
@@ -81,7 +81,7 @@ export default function SignIn() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-field pl-[4.5rem]"
+                  className="input-field pl-[3rem]"
                   placeholder="you@example.com"
                 />
               </div>
@@ -96,7 +96,7 @@ export default function SignIn() {
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-field pl-[4.5rem] pr-16"
+                  className="input-field pl-[3rem] pr-16"
                   placeholder="Enter your password"
                 />
                 <button

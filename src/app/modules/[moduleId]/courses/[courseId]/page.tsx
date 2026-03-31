@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -27,7 +27,7 @@ import dynamic from 'next/dynamic';
 import { getCourseByIdWithModule, getCourseOutline } from '@/data/courses';
 import { useAuthStore } from '@/store/authStore';
 import { useCourseStore } from '@/store/courseStore';
-
+import { getCfabEmbedSrc, hasCfabEmbedLesson } from '@/lib/cfabProtectedStreams';
 // Lazy load VideoPlayer for better performance
 const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod => ({ default: mod.VideoPlayer })), {
   loading: () => (
@@ -37,6 +37,17 @@ const VideoPlayer = dynamic(() => import('@/components/VideoPlayer').then(mod =>
   ),
   ssr: false,
 });
+const LockedStreamPlayer = dynamic(
+  () => import('@/components/LockedStreamPlayer').then((mod) => ({ default: mod.LockedStreamPlayer })),
+  {
+    loading: () => (
+      <div className="aspect-video bg-black rounded-2xl flex items-center justify-center border border-white/10">
+        <div className="w-16 h-16 border-4 border-urvan-500/30 border-t-urvan-500 rounded-full animate-spin" />
+      </div>
+    ),
+    ssr: false,
+  }
+);
 
 const lessonTypeIcons: Record<string, any> = {
   video: Play,
@@ -781,10 +792,9 @@ const getLabGuide = (courseTitle: string, lesson: any): LabGuide => {
 
 export default function CoursePage() {
   const params = useParams();
-  const router = useRouter();
   const moduleId = params.moduleId as string;
   const courseId = params.courseId as string;
-  const { user, isAuthenticated, enrollCourse, completelesson } = useAuthStore();
+  const { user } = useAuthStore();
   const { getVideoUrl } = useCourseStore();
 
   const [activeTab, setActiveTab] = useState<'content' | 'lab' | 'outline' | 'instructor'>('content');
@@ -792,13 +802,14 @@ export default function CoursePage() {
   const [selectedLabLesson, setSelectedLabLesson] = useState<string | null>(null);
   const [expandedWeeks, setExpandedWeeks] = useState<number[]>([1]);
   const [showPlaylist, setShowPlaylist] = useState(false);
+  const videoSectionRef = useRef<HTMLDivElement>(null);
 
   const result = getCourseByIdWithModule(courseId);
   const courseOutline = getCourseOutline(courseId);
 
   if (!result) {
     return (
-      <div className="min-h-screen pt-24 flex items-center justify-center">
+      <div className="min-h-screen pt-4 sm:pt-6 flex items-center justify-center px-4">
         <div className="text-center">
           <h1 className="font-display text-2xl font-bold text-white mb-4">Course Not Found</h1>
           <Link href={`/modules/${moduleId}`} className="text-urvan-200 hover:text-urvan-100">
@@ -835,19 +846,25 @@ export default function CoursePage() {
     }
   }, [isEnrolled, firstLessonId, selectedLesson, selectedLabLesson]);
 
-  const handleEnroll = () => {
-    if (!isAuthenticated) {
-      router.push('/signin');
-      return;
-    }
-    enrollCourse(courseId);
-  };
+  const scrollVideoIntoView = useCallback(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        videoSectionRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+          inline: 'nearest',
+        });
+      });
+    });
+  }, []);
 
-  const handleLessonComplete = (lessonId: string) => {
-    if (isAuthenticated) {
-      completelesson(lessonId);
-    }
-  };
+  const selectLesson = useCallback(
+    (lessonId: string) => {
+      setSelectedLesson(lessonId);
+      scrollVideoIntoView();
+    },
+    [scrollVideoIntoView]
+  );
 
   const toggleWeek = (week: number) => {
     setExpandedWeeks(prev =>
@@ -864,10 +881,16 @@ export default function CoursePage() {
     : 0;
 
   const selectedLessonData = course.lessons.find((l: any) => l.id === selectedLesson);
+  const uploadedLessonVideoUrl =
+    selectedLesson ? getVideoUrl(courseId, selectedLesson) : undefined;
+  const cfabEmbedSrc =
+    selectedLesson && !uploadedLessonVideoUrl
+      ? getCfabEmbedSrc(courseId, selectedLesson)
+      : null;
   const selectedLabLessonData = course.lessons.find((l: any) => l.id === selectedLabLesson) || selectedLessonData;
   const selectedLabGuide = getLabGuide(course.title, selectedLabLessonData);
   const selectedLabIndex = course.lessons.findIndex((l: any) => l.id === selectedLabLessonData?.id);
-  const canAccessLabIndex = (index: number) => isEnrolled || index === 0;
+  const canAccessLabIndex = (_index: number) => true;
   const previousLabIndex = selectedLabIndex > 0 ? selectedLabIndex - 1 : -1;
   const nextLabIndex = selectedLabIndex >= 0 && selectedLabIndex < course.lessons.length - 1 ? selectedLabIndex + 1 : -1;
   const canGoPreviousLab = previousLabIndex >= 0 && canAccessLabIndex(previousLabIndex);
@@ -879,11 +902,12 @@ export default function CoursePage() {
     const nextLesson = course.lessons[index];
     setSelectedLabLesson(nextLesson.id);
     setSelectedLesson(nextLesson.id);
+    scrollVideoIntoView();
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen min-h-[100dvh] pb-12 sm:pb-16 pt-4 sm:pt-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full min-w-0">
         {/* Back Button */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -899,7 +923,7 @@ export default function CoursePage() {
           </Link>
         </motion.div>
 
-        <div className={`grid gap-6 items-start ${showPlaylist ? 'lg:grid-cols-[2fr_1fr]' : 'lg:grid-cols-1'}`}>
+        <div className={`grid gap-6 items-start ${showPlaylist ? 'lg:grid-cols-[2fr_1fr]' : 'lg:grid-cols-1'} min-w-0`}>
           {/* Left column: video and details */}
           <div className="space-y-6">
             <motion.div
@@ -909,25 +933,37 @@ export default function CoursePage() {
             >
               <button
                 onClick={() => setShowPlaylist((prev) => !prev)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-sm text-gray-200 transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[44px] rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-sm text-gray-200 transition-colors"
               >
                 <BookOpen size={16} className="text-urvan-200" />
                 <span>{showPlaylist ? 'Hide Playlist' : 'Show Playlist'}</span>
               </button>
             </motion.div>
 
-            {/* Main player area */}
+            {/* Main player area — ref on plain div for reliable scrollIntoView */}
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <Suspense fallback={
-                <div className="aspect-video bg-black rounded-2xl flex items-center justify-center">
-                  <div className="w-16 h-16 border-4 border-urvan-500/30 border-t-urvan-500 rounded-full animate-spin" />
-                </div>
-              }>
-                <VideoPlayer
-                  videoUrl={selectedLesson ? getVideoUrl(courseId, selectedLesson) : undefined}
-                  title={selectedLessonData?.title || course.title}
-                />
-              </Suspense>
+              <div
+                ref={videoSectionRef}
+                className="scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] md:scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]"
+              >
+                <Suspense fallback={
+                  <div className="aspect-video bg-black rounded-2xl flex items-center justify-center">
+                    <div className="w-16 h-16 border-4 border-urvan-500/30 border-t-urvan-500 rounded-full animate-spin" />
+                  </div>
+                }>
+                  {cfabEmbedSrc ? (
+                    <LockedStreamPlayer
+                      src={cfabEmbedSrc}
+                      title={selectedLessonData?.title || course.title}
+                    />
+                  ) : (
+                    <VideoPlayer
+                      videoUrl={uploadedLessonVideoUrl}
+                      title={selectedLessonData?.title || course.title}
+                    />
+                  )}
+                </Suspense>
+              </div>
             </motion.div>
 
             {/* Course header and stats */}
@@ -935,7 +971,7 @@ export default function CoursePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 }}
-              className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4"
+              className="urvan-card min-w-0 space-y-4 p-4 sm:p-6"
             >
               <div className="flex items-center space-x-3">
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
@@ -945,14 +981,14 @@ export default function CoursePage() {
                 }`}>
                   {course.level}
                 </span>
-                <span className="text-urvan-200 text-sm font-medium">{module.title}</span>
+                <span className="text-urvan-600 text-sm font-medium">{module.title}</span>
               </div>
 
               <div>
-                <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight break-words">
                   {selectedLessonData ? selectedLessonData.title : course.title}
                 </h1>
-                <p className="text-gray-400 mt-2">
+                <p className="mt-2 text-gray-400">
                   {selectedLessonData ? selectedLessonData.description : course.description}
                 </p>
               </div>
@@ -976,15 +1012,6 @@ export default function CoursePage() {
                 </div>
               </div>
 
-              {/* Enroll button */}
-              {!isEnrolled && (
-                <button
-                  onClick={handleEnroll}
-                  className="w-full sm:w-auto px-6 py-3 bg-urvan-500/30 hover:bg-urvan-500/50 text-urvan-100 font-semibold rounded-xl border border-urvan-300/30 transition-all"
-                >
-                  Enroll to Unlock Course
-                </button>
-              )}
             </motion.div>
 
             {/* Tabs and details */}
@@ -992,9 +1019,9 @@ export default function CoursePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white/5 border border-white/10 rounded-2xl p-6"
+              className="urvan-card min-w-0 p-4 sm:p-6"
             >
-              <div className="flex space-x-1 p-1 bg-white/5 rounded-xl mb-6">
+              <div className="flex flex-col min-[480px]:flex-row gap-2 min-[480px]:gap-1 p-1 rounded-xl mb-4 sm:mb-6 bg-white/5">
                 {[
                   { id: 'content', label: 'Course Content' },
                   { id: 'outline', label: 'Course Outline' },
@@ -1002,11 +1029,12 @@ export default function CoursePage() {
                 ].map((tab) => (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
+                    className={`min-h-[44px] min-[480px]:flex-1 py-2.5 px-3 sm:px-4 rounded-lg text-sm sm:text-base font-medium text-center transition-all ${
                       activeTab === tab.id
                         ? 'bg-urvan-500/30 text-urvan-200'
-                        : 'text-gray-400 hover:text-white'
+                        : 'text-gray-400 hover:text-white active:bg-white/5'
                     }`}
                   >
                     {tab.label}
@@ -1027,9 +1055,10 @@ export default function CoursePage() {
                       const Icon = lessonTypeIcons[lesson.type] || Play;
                       const colorClass = lessonTypeColors[lesson.type] || lessonTypeColors.video;
                       const isCompleted = completedLessons.includes(lesson.id);
-                      const isLocked = !isEnrolled && index > 0;
+                      const isLocked = false;
                       const isSelected = selectedLesson === lesson.id;
-                      const hasVideo = !!getVideoUrl(courseId, lesson.id);
+                      const hasVideo =
+                        !!getVideoUrl(courseId, lesson.id) || hasCfabEmbedLesson(courseId, lesson.id);
 
                       return (
                         <motion.div
@@ -1037,8 +1066,8 @@ export default function CoursePage() {
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: index * 0.02 }}
-                          onClick={() => !isLocked && setSelectedLesson(lesson.id)}
-                          className={`group flex items-center p-4 rounded-xl border transition-all cursor-pointer ${
+                          onClick={() => !isLocked && selectLesson(lesson.id)}
+                          className={`group flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl border transition-all cursor-pointer min-w-0 ${
                             isSelected
                               ? 'bg-urvan-500/20 border-urvan-300/50'
                               : isLocked
@@ -1046,55 +1075,43 @@ export default function CoursePage() {
                               : 'bg-white/5 border-white/10 hover:border-urvan-300/30'
                           }`}
                         >
-                          <div className={`w-10 h-10 rounded-lg ${colorClass} flex items-center justify-center mr-4 flex-shrink-0`}>
-                            {isLocked ? (
-                              <Lock size={18} />
-                            ) : isCompleted ? (
-                              <CheckCircle size={18} className="text-green-400" />
-                            ) : (
-                              <Icon size={18} />
-                            )}
+                          <div className="flex gap-3 items-start min-w-0 flex-1">
+                            <div className={`w-10 h-10 rounded-lg ${colorClass} flex items-center justify-center flex-shrink-0`}>
+                              {isLocked ? (
+                                <Lock size={18} />
+                              ) : isCompleted ? (
+                                <CheckCircle size={18} className="text-green-400" />
+                              ) : (
+                                <Icon size={18} />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h4 className={`font-medium text-[15px] sm:text-base break-words ${isSelected ? 'text-urvan-200' : 'text-white'}`}>
+                                {index + 1}. {lesson.title}
+                              </h4>
+                              <p className="text-sm text-gray-500 line-clamp-3 md:line-clamp-none mt-0.5">{lesson.description}</p>
+                              {!isLocked && (
+                                <div
+                                  onClick={(event) => event.stopPropagation()}
+                                  className="mt-3 flex flex-wrap gap-2"
+                                >
+                                  <Link
+                                    href={`/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/notes`}
+                                    className="px-3 py-2 min-h-[40px] inline-flex items-center rounded-md border border-white/20 bg-white/5 text-white hover:bg-white/10 text-xs transition-colors"
+                                  >
+                                    Notes
+                                  </Link>
+                                  <Link
+                                    href={`/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/lab`}
+                                    className="px-3 py-2 min-h-[40px] inline-flex items-center rounded-md border border-white/20 bg-white/5 text-white hover:bg-white/10 text-xs transition-colors"
+                                  >
+                                    Lab Instructions
+                                  </Link>
+                                </div>
+                              )}
+                            </div>
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className={`font-medium truncate ${isSelected ? 'text-urvan-200' : 'text-white'}`}>
-                              {index + 1}. {lesson.title}
-                            </h4>
-                            <p className="text-gray-500 text-sm truncate">{lesson.description}</p>
-                            {!isLocked && (
-                              <div
-                                onClick={(event) => event.stopPropagation()}
-                                className="mt-3 flex flex-wrap gap-2"
-                              >
-                                <Link
-                                  href={`/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/notes`}
-                                  className="px-3 py-1.5 rounded-md border border-white/20 bg-white/5 text-xs text-white hover:bg-white/10 transition-colors"
-                                >
-                                  Notes
-                                </Link>
-                                <Link
-                                  href={`/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/lab`}
-                                  className="px-3 py-1.5 rounded-md border border-white/20 bg-white/5 text-xs text-white hover:bg-white/10 transition-colors"
-                                >
-                                  Lab Instructions
-                                </Link>
-                                <Link
-                                  href={courseId === 'c-fab' && (lesson.id === 'c-fab-1' || lesson.id === 'c-fab-2')
-                                    ? `/akt-vm?courseId=${encodeURIComponent(courseId)}&lessonId=${encodeURIComponent(lesson.id)}`
-                                    : `/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/practice`}
-                                  className="px-3 py-1.5 rounded-md border border-emerald-300/30 bg-emerald-500/10 text-xs text-emerald-200 hover:bg-emerald-500/20 transition-colors"
-                                >
-                                  {courseId === 'c-fab' && (lesson.id === 'c-fab-1' || lesson.id === 'c-fab-2') ? 'AKT VM' : 'Practice Lab'}
-                                </Link>
-                                <Link
-                                  href={`/modules/${moduleId}/courses/${courseId}/lessons/${lesson.id}/test`}
-                                  className="px-3 py-1.5 rounded-md border border-purple-300/30 bg-purple-500/10 text-xs text-purple-200 hover:bg-purple-500/20 transition-colors"
-                                >
-                                  Test
-                                </Link>
-                              </div>
-                            )}
-                          </div>
-                          <div className="flex items-center space-x-3 ml-4">
+                          <div className="flex items-center justify-between sm:justify-end gap-3 sm:ml-auto sm:flex-shrink-0 w-full sm:w-auto border-t border-white/5 sm:border-0 pt-3 sm:pt-0 sm:pl-2">
                             {hasVideo && (
                               <span className="flex items-center space-x-1 text-green-400 text-xs">
                                 <Play size={12} fill="currentColor" />
@@ -1119,18 +1136,18 @@ export default function CoursePage() {
                   >
                     {courseOutline.length > 0 ? (
                       courseOutline.map((week) => (
-                        <div key={week.week} className="bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+                        <div key={week.week} className="urvan-card overflow-hidden rounded-xl">
                           <button
                             onClick={() => toggleWeek(week.week)}
-                            className="w-full flex items-center justify-between p-4 hover:bg-white/5 transition-colors"
+                            className="w-full flex items-center justify-between gap-3 p-4 hover:bg-white/5 transition-colors min-w-0 text-left"
                           >
-                            <div className="flex items-center space-x-3">
-                              <div className="w-10 h-10 rounded-lg bg-urvan-500/20 flex items-center justify-center text-urvan-200 font-display font-bold">
+                            <div className="flex items-center space-x-3 min-w-0 flex-1">
+                              <div className="w-10 h-10 shrink-0 rounded-lg bg-urvan-500/20 flex items-center justify-center text-urvan-200 font-display font-bold">
                                 {week.week}
                               </div>
-                              <div className="text-left">
+                              <div className="text-left min-w-0">
                                 <h4 className="font-semibold text-white">Week {week.week}</h4>
-                                <p className="text-gray-400 text-sm">{week.title}</p>
+                                <p className="text-gray-400 text-sm break-words">{week.title}</p>
                               </div>
                             </div>
                             {expandedWeeks.includes(week.week) ? (
@@ -1186,13 +1203,13 @@ export default function CoursePage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="p-6 bg-white/5 rounded-xl border border-white/10"
+                    className="urvan-card rounded-xl p-4 sm:p-6"
                   >
-                    <div className="flex items-start space-x-4">
-                      <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-urvan-300 to-urvan-500 flex items-center justify-center flex-shrink-0">
+                    <div className="flex flex-col sm:flex-row items-start gap-4 sm:space-x-4">
+                      <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-urvan-300 to-urvan-500 flex items-center justify-center flex-shrink-0 mx-auto sm:mx-0">
                         <User size={32} className="text-white" />
                       </div>
-                      <div>
+                      <div className="min-w-0 w-full text-center sm:text-left">
                         <h3 className="font-display font-bold text-xl text-white mb-1">{course.instructor}</h3>
                         <p className="text-urvan-200 text-sm mb-3">Senior {module.title} Instructor</p>
                         <p className="text-gray-400 text-sm mb-4">
@@ -1200,7 +1217,7 @@ export default function CoursePage() {
                           Passionate about teaching and helping students build practical skills 
                           for real-world challenges.
                         </p>
-                        <div className="flex items-center space-x-4 text-sm">
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-sm">
                           <div className="flex items-center space-x-1 text-yellow-400">
                             <Star size={14} fill="currentColor" />
                             <span>4.9 Rating</span>
@@ -1226,7 +1243,7 @@ export default function CoursePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3 overflow-hidden"
+              className="urvan-card space-y-3 overflow-hidden p-4"
             >
             <div className="flex items-center justify-between">
               <h3 className="text-white font-semibold flex items-center space-x-2">
@@ -1235,9 +1252,9 @@ export default function CoursePage() {
               </h3>
               <span className="text-xs text-gray-400">{course.lessons.length} lessons</span>
             </div>
-            <div className="overflow-y-auto max-h-[75vh] pr-1 space-y-2">
+            <div className="overflow-y-auto overscroll-y-contain max-h-[55vh] sm:max-h-[65vh] lg:max-h-[75vh] pr-1 space-y-2">
               {course.lessons.map((lesson: any, index: number) => {
-                const isLocked = !isEnrolled && index > 0;
+                const isLocked = false;
                 const isSelected = selectedLesson === lesson.id;
                 const isCompleted = completedLessons.includes(lesson.id);
                 const Icon = lessonTypeIcons[lesson.type] || Play;
@@ -1245,26 +1262,26 @@ export default function CoursePage() {
                 return (
                   <button
                     key={lesson.id}
-                    onClick={() => !isLocked && setSelectedLesson(lesson.id)}
-                    className={`w-full text-left flex items-center justify-between px-3 py-3 rounded-lg border transition ${
+                    onClick={() => !isLocked && selectLesson(lesson.id)}
+                    className={`w-full text-left flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between px-3 py-3 rounded-lg border transition min-w-0 ${
                       isSelected
                         ? 'bg-urvan-500/15 border-urvan-300/40'
                         : 'bg-white/5 border-white/10 hover:border-urvan-300/30'
                     } ${isLocked ? 'opacity-60 cursor-not-allowed' : ''}`}
                   >
-                    <div className="flex items-center space-x-3">
-                      <span className="text-xs text-gray-500 w-6 text-right">{index + 1}.</span>
-                      <span className="flex items-center justify-center w-8 h-8 rounded-md bg-urvan-500/15 text-urvan-200">
+                    <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+                      <span className="text-xs text-gray-500 w-6 text-right shrink-0 pt-0.5 sm:pt-0">{index + 1}.</span>
+                      <span className="flex items-center justify-center w-8 h-8 shrink-0 rounded-md bg-urvan-500/15 text-urvan-200">
                         {isLocked ? <Lock size={14} /> : isCompleted ? <CheckCircle size={14} className="text-green-400" /> : <Icon size={14} />}
                       </span>
-                      <div className="min-w-0">
-                        <p className={`text-sm font-medium truncate ${isSelected ? 'text-urvan-100' : 'text-white'}`}>
+                      <div className="min-w-0 flex-1">
+                        <p className={`text-sm font-medium line-clamp-2 sm:truncate ${isSelected ? 'text-urvan-100' : 'text-white'}`}>
                           {lesson.title}
                         </p>
-                        <p className="text-xs text-gray-500 truncate">{lesson.description}</p>
+                        <p className="text-xs text-gray-500 line-clamp-2 sm:truncate">{lesson.description}</p>
                       </div>
                     </div>
-                    <span className="text-xs text-gray-400">{lesson.duration}</span>
+                    <span className="text-xs text-gray-400 shrink-0 sm:pl-2 self-end sm:self-auto">{lesson.duration}</span>
                   </button>
                 );
               })}

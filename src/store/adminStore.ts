@@ -9,7 +9,7 @@ interface AdminState {
 }
 
 // Admin credentials (in production, this would be in a secure backend)
-const ADMIN_EMAIL = 'admin@urvantech.com';
+const ADMIN_EMAIL = 'admin@urvancyber.com';
 const ADMIN_PASSWORD = 'admin123'; // Change this to your preferred password
 
 export const useAdminStore = create<AdminState>()(

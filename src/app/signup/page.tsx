@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Mail, Lock, Eye, EyeOff, AlertCircle, Loader2, User, CheckCircle } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
-
 export default function SignUp() {
   const router = useRouter();
   const { signUp, isLoading } = useAuthStore();
@@ -57,7 +56,7 @@ export default function SignUp() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-20">
+    <div className="min-h-screen min-h-[100dvh] flex items-center justify-center px-4 py-8 sm:py-12 pt-4 sm:pt-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -71,13 +70,13 @@ export default function SignUp() {
               <span className="font-display font-bold text-white text-xl">U</span>
             </div>
             <span className="font-display font-bold text-2xl text-white tracking-wider">
-              URVAN<span className="text-urvan-200">TECH</span>
+              URVAN<span className="text-urvan-200">CYBER</span>
             </span>
           </Link>
         </div>
 
         {/* Card */}
-        <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8">
+        <div className="urvan-card p-5 sm:p-8">
           <div className="text-center mb-8">
             <h1 className="font-display text-2xl font-bold text-white mb-2">Create Your Account</h1>
             <p className="text-gray-400">Start your tech journey today</p>
@@ -98,14 +97,14 @@ export default function SignUp() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Name */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+              <label className={`block text-sm font-medium mb-2 ${text-gray-300}`}>Full Name</label>
               <div className="relative">
                 <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 pointer-events-none" />
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="input-field pl-[4.5rem]"
+                  className="input-field pl-[3rem]"
                   placeholder="John Doe"
                 />
               </div>
@@ -120,7 +119,7 @@ export default function SignUp() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="input-field pl-[4.5rem]"
+                  className="input-field pl-[3rem]"
                   placeholder="you@example.com"
                 />
               </div>
@@ -128,14 +127,14 @@ export default function SignUp() {
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
+              <label className={`block text-sm font-medium mb-2 ${text-gray-300}`}>Password</label>
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="input-field pl-[4.5rem] pr-16"
+                  className="input-field pl-[3rem] pr-16"
                   placeholder="Create a password"
                 />
                 <button
@@ -166,14 +165,14 @@ export default function SignUp() {
 
             {/* Confirm Password */}
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+              <label className={`block text-sm font-medium mb-2 ${text-gray-300}`}>Confirm Password</label>
               <div className="relative">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="input-field pl-[4.5rem]"
+                  className="input-field pl-[3rem]"
                   placeholder="Confirm your password"
                 />
               </div>

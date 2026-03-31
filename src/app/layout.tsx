@@ -1,10 +1,17 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
+import { AppShell } from '@/components/AppShell';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#020817',
+};
 
 export const metadata: Metadata = {
-  title: 'UrvanTech - Cybersecurity Training Platform',
+  title: 'UrvanCyber - Cybersecurity Training Platform',
   description: 'Master cybersecurity skills with hands-on labs, real-world scenarios, and industry-aligned curriculum. From Linux basics to advanced exploitation.',
 };
 
@@ -14,16 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
-        <Navbar />
-        <main className="relative z-10 min-h-screen">
-          {children}
-        </main>
-        <Footer />
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased min-h-screen">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
 }
-
-
